@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Audit Report: Login Realty | TheStacc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #12121a;
+  --bg-card: #16161f;
+  --bg-elevated: #1c1c28;
+  --border: #2a2a3a;
+  --border-subtle: #1e1e2e;
+  --text-primary: #e8e8f0;
+  --text-secondary: #9494a8;
+  --text-muted: #6a6a80;
+  --accent-red: #ff4d4d;
+  --accent-orange: #ff8c42;
+  --accent-yellow: #ffd84d;
+  --accent-green: #4dff91;
+  --accent-blue: #4d9fff;
+  --accent-cyan: #4dfff0;
+  --accent-purple: #a78bfa;
+  --score-critical: #ff4d4d;
+  --score-poor: #ff8c42;
+  --score-fair: #ffd84d;
+  --score-good: #4dff91;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+/* NAV */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 16px 32px; display: flex; justify-content: space-between; align-items: center;
+  backdrop-filter: blur(20px); background: rgba(10,10,15,0.8);
+  border-bottom: 1px solid var(--border-subtle); transition: opacity 0.3s ease;
+}
+.nav-brand { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; color: var(--text-primary); text-decoration: none; letter-spacing: -0.02em; }
+.nav-brand span { color: var(--text-muted); font-weight: 400; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.3s ease; letter-spacing: 0.02em; }
+.nav-links a:hover { color: var(--text-primary); }
+
+/* HERO */
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; position: relative; padding: 80px 0; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(255,216,77,0.06) 0%, transparent 70%); pointer-events: none; }
+.hero::after { content: ''; position: absolute; bottom: -100px; left: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(255,216,77,0.04) 0%, transparent 70%); pointer-events: none; }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 100px; font-size: 13px; color: var(--text-secondary); letter-spacing: 0.05em; text-transform: uppercase; font-weight: 500; margin-bottom: 40px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.2s; }
+.hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-yellow); animation: pulse-dot 2s ease infinite; }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.hero h1 { font-family: 'Instrument Serif', serif; font-size: clamp(48px, 7vw, 96px); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 32px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.4s; }
+.hero h1 em { font-style: italic; color: var(--accent-yellow); }
+.hero-subtitle { font-size: 20px; color: var(--text-secondary); max-width: 640px; line-height: 1.7; margin-bottom: 48px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.6s; }
+.hero-meta { display: flex; gap: 48px; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.8s ease forwards 0.8s; }
+.hero-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.hero-meta-item .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 600; }
+.hero-meta-item .value { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--text-secondary); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+/* SECTIONS */
+.section { padding: 100px 0; position: relative; }
+.section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-muted); font-weight: 600; margin-bottom: 12px; font-family: 'JetBrains Mono', monospace; }
+.section-title { font-family: 'Instrument Serif', serif; font-size: clamp(32px, 4vw, 52px); font-weight: 400; line-height: 1.15; margin-bottom: 20px; letter-spacing: -0.01em; }
+.section-desc { font-size: 17px; color: var(--text-secondary); max-width: 640px; line-height: 1.7; margin-bottom: 56px; }
+.divider { height: 1px; background: var(--border-subtle); margin: 0; }
+
+/* SCORE RING */
+.score-hero { display: flex; align-items: center; gap: 64px; margin-bottom: 64px; flex-wrap: wrap; }
+.score-ring-wrapper { position: relative; flex-shrink: 0; }
+.score-ring { width: 220px; height: 220px; transform: rotate(-90deg); }
+.score-ring-bg { fill: none; stroke: var(--border); stroke-width: 8; }
+.score-ring-fill { fill: none; stroke: var(--score-fair); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 628; stroke-dashoffset: 628; transition: stroke-dashoffset 2s cubic-bezier(0.4, 0, 0.2, 1); }
+.score-ring-fill.animate { stroke-dashoffset: 245; }
+.score-number { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.score-number .num { font-family: 'JetBrains Mono', monospace; font-size: 56px; font-weight: 600; color: var(--score-fair); line-height: 1; }
+.score-number .out-of { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+.score-summary { flex: 1; min-width: 300px; }
+.score-summary h3 { font-family: 'Instrument Serif', serif; font-size: 28px; font-weight: 400; margin-bottom: 16px; color: var(--score-fair); }
+.score-summary p { color: var(--text-secondary); font-size: 16px; line-height: 1.7; margin-bottom: 24px; }
+
+/* VERDICT PILLS */
+.verdict-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.verdict-pill { padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; }
+.verdict-pill.good { background: rgba(77,255,145,0.12); color: var(--accent-green); border: 1px solid rgba(77,255,145,0.2); }
+.verdict-pill.warning { background: rgba(255,140,66,0.12); color: var(--accent-orange); border: 1px solid rgba(255,140,66,0.2); }
+.verdict-pill.critical { background: rgba(255,77,77,0.12); color: var(--accent-red); border: 1px solid rgba(255,77,77,0.2); }
+.verdict-pill.fair { background: rgba(255,216,77,0.12); color: var(--accent-yellow); border: 1px solid rgba(255,216,77,0.2); }
+
+/* SCORECARD GRID */
+.scorecard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px; background: var(--border-subtle); border-radius: 16px; overflow: hidden; }
+.scorecard-item { background: var(--bg-card); padding: 28px; display: flex; flex-direction: column; gap: 16px; transition: background 0.3s ease; }
+.scorecard-item:hover { background: var(--bg-elevated); }
+.scorecard-item .item-header { display: flex; justify-content: space-between; align-items: flex-start; }
+.scorecard-item .item-name { font-size: 14px; font-weight: 500; color: var(--text-secondary); }
+.scorecard-item .item-score { font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 600; }
+.scorecard-item .item-score.critical { color: var(--score-critical); }
+.scorecard-item .item-score.poor { color: var(--score-poor); }
+.scorecard-item .item-score.fair { color: var(--score-fair); }
+.scorecard-item .item-score.good { color: var(--score-good); }
+.score-bar { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.score-bar-fill { height: 100%; border-radius: 2px; transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1); width: 0; }
+.score-bar-fill.critical { background: var(--score-critical); }
+.score-bar-fill.poor { background: var(--score-poor); }
+.score-bar-fill.fair { background: var(--score-fair); }
+.score-bar-fill.good { background: var(--score-good); }
+.scorecard-item .item-detail { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+/* CONTENT GAP BARS */
+.gap-bars { display: flex; flex-direction: column; gap: 20px; margin-top: 40px; }
+.gap-bar-item { display: flex; align-items: center; gap: 20px; }
+.gap-bar-label { flex-shrink: 0; width: 180px; font-size: 14px; font-weight: 500; color: var(--text-secondary); text-align: right; }
+.gap-bar-label.highlight { color: var(--accent-yellow); }
+.gap-bar-track { flex: 1; height: 40px; background: var(--bg-card); border-radius: 8px; overflow: hidden; position: relative; }
+.gap-bar-fill { height: 100%; border-radius: 8px; display: flex; align-items: center; justify-content: flex-end; padding-right: 16px; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; color: var(--bg-primary); transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1); }
+.gap-bar-fill.yellow { background: rgba(255,216,77,0.7); }
+.gap-bar-fill.red { background: rgba(255,77,77,0.7); }
+.gap-bar-fill.green { background: rgba(77,255,145,0.5); }
+.gap-bar-fill.blue { background: rgba(77,159,255,0.5); }
+.gap-bar-fill.cyan { background: rgba(77,255,240,0.4); }
+.gap-bar-fill.purple { background: rgba(167,139,250,0.5); }
+.gap-bar-count { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--text-muted); flex-shrink: 0; width: 140px; }
+
+/* STAT CALLOUT */
+.stat-callout { display: flex; align-items: center; gap: 24px; padding: 24px 32px; background: var(--bg-card); border-left: 3px solid var(--accent-red); border-radius: 0 12px 12px 0; margin: 32px 0; }
+.stat-callout .stat-num { font-family: 'JetBrains Mono', monospace; font-size: 36px; font-weight: 700; color: var(--accent-red); white-space: nowrap; }
+.stat-callout .stat-text { font-size: 15px; color: var(--text-secondary); line-height: 1.5; }
+
+/* FINDINGS GRID (Strengths) */
+.findings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
+.finding-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 32px; position: relative; overflow: hidden; transition: border-color 0.3s ease, transform 0.3s ease; }
+.finding-card:hover { border-color: var(--border); transform: translateY(-2px); }
+.finding-severity { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 16px; font-family: 'JetBrains Mono', monospace; }
+.finding-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 12px; line-height: 1.3; }
+.finding-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+/* OPPORTUNITY CARDS */
+.opportunity-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+.opp-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 32px; transition: border-color 0.3s ease; }
+.opp-card:hover { border-color: var(--accent-cyan); }
+.opp-number { font-family: 'JetBrains Mono', monospace; font-size: 48px; font-weight: 600; color: var(--border); line-height: 1; margin-bottom: 16px; }
+.opp-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+.opp-card .opp-tag { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 16px; background: rgba(77,255,240,0.08); color: var(--accent-cyan); border: 1px solid rgba(77,255,240,0.15); }
+.opp-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+/* CHECKLIST */
+.checklist { display: flex; flex-direction: column; gap: 8px; margin-top: 32px; }
+.checklist-item { display: flex; align-items: flex-start; gap: 14px; padding: 16px 20px; background: var(--bg-card); border-radius: 10px; font-size: 14px; color: var(--text-secondary); line-height: 1.5; border: 1px solid var(--border-subtle); }
+.checklist-icon { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 13px; font-weight: 700; }
+.checklist-icon.fail { background: rgba(255,77,77,0.15); color: var(--accent-red); }
+.checklist-icon.pass { background: rgba(77,255,145,0.15); color: var(--accent-green); }
+.checklist-icon.warn { background: rgba(255,216,77,0.15); color: var(--accent-yellow); }
+
+/* COMPARISON TABLE */
+.comparison-table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--bg-card); border-radius: 16px; overflow: hidden; border: 1px solid var(--border-subtle); }
+.comparison-table th { padding: 16px 24px; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 600; background: var(--bg-elevated); border-bottom: 1px solid var(--border-subtle); font-family: 'JetBrains Mono', monospace; }
+.comparison-table td { padding: 16px 24px; font-size: 14px; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); }
+.comparison-table tr:last-child td { border-bottom: none; }
+.comparison-table tr:hover td { background: rgba(255,255,255,0.02); }
+.comparison-table .highlight-row td { background: rgba(77,255,145,0.04); }
+.status-icon { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; }
+.status-icon.red { background: var(--accent-red); }
+.status-icon.yellow { background: var(--accent-yellow); }
+.status-icon.green { background: var(--accent-green); }
+
+/* TRACKS */
+.tracks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.track-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 40px; position: relative; overflow: hidden; }
+.track-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.track-card.track-content::before { background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue)); }
+.track-card.track-tech::before { background: linear-gradient(90deg, var(--accent-yellow), var(--accent-orange)); }
+.track-badge { display: inline-block; padding: 4px 12px; border-radius: 100px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 20px; font-family: 'JetBrains Mono', monospace; }
+.track-badge.content { background: rgba(77,255,240,0.1); color: var(--accent-cyan); border: 1px solid rgba(77,255,240,0.2); }
+.track-badge.tech { background: rgba(255,216,77,0.1); color: var(--accent-yellow); border: 1px solid rgba(255,216,77,0.2); }
+.track-card h3 { font-size: 22px; font-weight: 600; margin-bottom: 8px; }
+.track-card .track-subtitle { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+.track-timeline { display: flex; flex-direction: column; gap: 16px; }
+.track-step { display: flex; gap: 14px; align-items: flex-start; }
+.track-step .step-week { flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: var(--text-muted); width: 80px; padding-top: 2px; }
+.track-step .step-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+
+/* PROJECTION GRID */
+.projection-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border-subtle); border-radius: 16px; overflow: hidden; }
+.projection-card { background: var(--bg-card); padding: 40px; }
+.projection-card .proj-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; font-family: 'JetBrains Mono', monospace; }
+.projection-card .proj-current { font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 600; color: var(--text-muted); text-decoration: line-through; margin-bottom: 4px; }
+.projection-card .proj-target { font-family: 'JetBrains Mono', monospace; font-size: 36px; font-weight: 700; color: var(--accent-green); }
+.projection-card .proj-note { font-size: 13px; color: var(--text-muted); margin-top: 8px; }
+
+/* CONTENT STATS */
+.content-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--border-subtle); border-radius: 12px; overflow: hidden; margin: 48px 0; }
+.content-stat { background: var(--bg-card); padding: 24px; text-align: center; }
+.content-stat .cs-num { font-family: 'JetBrains Mono', monospace; font-size: 32px; font-weight: 600; color: var(--text-primary); line-height: 1; }
+.content-stat .cs-label { font-size: 12px; color: var(--text-muted); margin-top: 8px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* CTA */
+.cta-section { padding: 120px 0; text-align: center; position: relative; }
+.cta-section::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 800px; height: 800px; background: radial-gradient(circle, rgba(77,159,255,0.06) 0%, transparent 60%); pointer-events: none; }
+.cta-section .section-title { max-width: 700px; margin: 0 auto 24px; }
+.cta-section .section-desc { max-width: 560px; margin: 0 auto 48px; text-align: center; }
+.cta-btn { display: inline-flex; align-items: center; gap: 12px; padding: 18px 40px; background: var(--text-primary); color: var(--bg-primary); border: none; border-radius: 100px; font-size: 16px; font-weight: 600; cursor: pointer; text-decoration: none; transition: transform 0.3s ease, box-shadow 0.3s ease; font-family: 'DM Sans', sans-serif; }
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(232,232,240,0.15); }
+.cta-btn .arrow { transition: transform 0.3s ease; }
+.cta-btn:hover .arrow { transform: translateX(4px); }
+.cta-secondary { display: inline-block; margin-top: 20px; font-size: 14px; color: var(--text-muted); text-decoration: none; transition: color 0.3s ease; }
+.cta-secondary:hover { color: var(--text-secondary); }
+
+/* FOOTER */
+.footer { padding: 48px 0; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-text { font-size: 13px; color: var(--text-muted); }
+.footer-link { font-size: 13px; color: var(--text-secondary); text-decoration: none; transition: color 0.3s ease; }
+.footer-link:hover { color: var(--text-primary); }
+
+/* SCROLL ANIMATIONS */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .container { padding: 0 20px; }
+  .hero { padding: 120px 0 60px; }
+  .hero-meta { gap: 24px; }
+  .score-hero { gap: 32px; }
+  .findings-grid { grid-template-columns: 1fr; }
+  .projection-grid { grid-template-columns: 1fr; }
+  .content-stats { grid-template-columns: repeat(2, 1fr); }
+  .tracks-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .comparison-table { font-size: 12px; }
+  .comparison-table th, .comparison-table td { padding: 12px 16px; }
+  .gap-bar-label { width: 100px; font-size: 12px; }
+  .gap-bar-count { width: 100px; font-size: 11px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#" class="nav-brand">TheStacc <span>/ audit</span></a>
+  <ul class="nav-links">
+    <li><a href="#content-gap">Content Gap</a></li>
+    <li><a href="#scorecard">Scorecard</a></li>
+    <li><a href="#strengths">Strengths</a></li>
+    <li><a href="#opportunity">Opportunity</a></li>
+    <li><a href="#fixes">Quick Fixes</a></li>
+    <li><a href="#comparison">Comparison</a></li>
+    <li><a href="#proposal">Proposal</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      SEO Growth Audit
+    </div>
+    <h1>Login Realty is missing<br><em>thousands</em> of organic<br>visitors every month</h1>
+    <p class="hero-subtitle">
+      Login Realty has a modern Next.js site with fast server response and strong service page depth &mdash; but with only 33 indexed pages and 9 blog posts against competitors with 100&ndash;800 pages, the biggest opportunity is content scale. A structured content strategy paired with a few targeted technical fixes will unlock significant organic growth in Bangalore's commercial real estate market.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="label">Prepared by</span>
+        <span class="value">TheStacc</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Date</span>
+        <span class="value">March 2026</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Pages Audited</span>
+        <span class="value">33 pages</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Overall Score</span>
+        <span class="value" style="color: var(--score-fair)">61 / 100</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTENT GAP -->
+<section class="section" id="content-gap">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">01 / The Content Landscape</div>
+      <h2 class="section-title">Login Realty is being<br>outpaced on content volume</h2>
+      <p class="section-desc">
+        With 33 total pages and 9 blog posts, Login Realty has a fraction of the content footprint of its competitors. Vestian leads the market with 797 pages and 462 content pieces. Even smaller competitors like Address Advisors and The Guardians have 3&ndash;5x more content. This is the single biggest lever for organic growth.
+      </p>
+    </div>
+
+    <div class="gap-bars reveal">
+      <div class="gap-bar-item">
+        <div class="gap-bar-label highlight">Login Realty</div>
+        <div class="gap-bar-track"><div class="gap-bar-fill red" data-width="5" style="width: 0;">33</div></div>
+        <div class="gap-bar-count">33 pages / 9 blog posts</div>
+      </div>
+      <div class="gap-bar-item">
+        <div class="gap-bar-label">Vestian</div>
+        <div class="gap-bar-track"><div class="gap-bar-fill green" data-width="100" style="width: 0;">797</div></div>
+        <div class="gap-bar-count">797 pages / 462 articles</div>
+      </div>
+      <div class="gap-bar-item">
+        <div class="gap-bar-label">The Guardians</div>
+        <div class="gap-bar-track"><div class="gap-bar-fill blue" data-width="19" style="width: 0;">147</div></div>
+        <div class="gap-bar-count">147 pages / 118 articles</div>
+      </div>
+      <div class="gap-bar-item">
+        <div class="gap-bar-label">Address Advisors</div>
+        <div class="gap-bar-track"><div class="gap-bar-fill cyan" data-width="13" style="width: 0;">101</div></div>
+        <div class="gap-bar-count">101 pages / 53 blog posts</div>
+      </div>
+      <div class="gap-bar-item">
+        <div class="gap-bar-label">Prudential Realty</div>
+        <div class="gap-bar-track"><div class="gap-bar-fill purple" data-width="6" style="width: 0;">39</div></div>
+        <div class="gap-bar-count">39 pages / 1 blog post</div>
+      </div>
+    </div>
+
+    <div class="content-stats reveal">
+      <div class="content-stat">
+        <div class="cs-num">33</div>
+        <div class="cs-label">Total Pages</div>
+      </div>
+      <div class="content-stat">
+        <div class="cs-num">9</div>
+        <div class="cs-label">Blog Posts</div>
+      </div>
+      <div class="content-stat">
+        <div class="cs-num">11</div>
+        <div class="cs-label">Service Pages</div>
+      </div>
+      <div class="content-stat">
+        <div class="cs-num">6</div>
+        <div class="cs-label">Property Types</div>
+      </div>
+    </div>
+
+    <div class="stat-callout reveal" style="margin-top: 48px;">
+      <div class="stat-num">24x</div>
+      <div class="stat-text">
+        <strong>Vestian, your largest competitor, has 24 times more indexed pages than Login Realty.</strong> Even your closest-sized competitor (Prudential Realty at 39 pages) has almost no blog content. This is a massive opportunity: by producing consistent, targeted content around GCC setup, office leasing, and Bangalore commercial real estate, Login Realty can leap ahead of boutique competitors and start closing the gap with Vestian.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MASTER SCORECARD -->
+<section class="section" id="scorecard">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">02 / Scorecard Overview</div>
+      <h2 class="section-title">Current SEO health: 61 out of 100</h2>
+      <p class="section-desc">
+        We evaluated Login Realty across 14 SEO dimensions. The biggest drags are structured data (only 1 of 33 pages has schema), content volume (33 pages vs 100&ndash;800 for competitors), and analytics gaps. The strongest areas are server performance, internal linking, and security fundamentals.
+      </p>
+    </div>
+
+    <div class="score-hero reveal">
+      <div class="score-ring-wrapper">
+        <svg class="score-ring" viewBox="0 0 220 220">
+          <circle class="score-ring-bg" cx="110" cy="110" r="100"/>
+          <circle class="score-ring-fill" cx="110" cy="110" r="100"/>
+        </svg>
+        <div class="score-number">
+          <span class="num">61</span>
+          <span class="out-of">out of 100</span>
+        </div>
+      </div>
+      <div class="score-summary">
+        <h3>Solid Foundation, Big Content Opportunity</h3>
+        <p>
+          Login Realty's Next.js site is fast and well-structured with good internal linking and service page depth. The path to 80+ is clear: add structured data across all pages, scale blog content from 9 to 100+ posts, and fix a handful of on-page SEO gaps. These are achievable wins, not a rebuild.
+        </p>
+        <div class="verdict-pills">
+          <span class="verdict-pill good">TTFB: 120ms</span>
+          <span class="verdict-pill good">Internal Links: 37/page</span>
+          <span class="verdict-pill critical">Schema: 1/33 Pages</span>
+          <span class="verdict-pill critical">Blog: Only 9 Posts</span>
+          <span class="verdict-pill fair">Titles: Need Optimization</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scorecard-grid reveal">
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Title Tags</span>
+          <span class="item-score fair">55</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill fair" data-width="55"></div></div>
+        <div class="item-detail">17/33 pages have optimized 40&ndash;60 char titles. Core pages too generic ("About Us", "Careers"). 7 blog titles exceed 60 chars. Typo on villas page: "Login Reality."</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Meta Descriptions</span>
+          <span class="item-score fair">62</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill fair" data-width="62"></div></div>
+        <div class="item-detail">All 33 pages have meta descriptions (good). But 8 exceed 160 chars (will truncate in SERPs) and 9 are under 120 chars (wasted opportunity).</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Schema Markup</span>
+          <span class="item-score critical">8</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill critical" data-width="8"></div></div>
+        <div class="item-detail">Only /global-capability-centers has JSON-LD (Article, FAQPage, Organization, WebPage, Place). The other 32 pages have zero structured data. No LocalBusiness, no BreadcrumbList, no Service schema.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Analytics Tracking</span>
+          <span class="item-score fair">50</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill fair" data-width="50"></div></div>
+        <div class="item-detail">GA4 (G-TNXZ0JQFZT) and LinkedIn Insight Tag are installed. Missing: Google Tag Manager, Facebook Pixel, and conversion tracking setup.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Image Alt Text</span>
+          <span class="item-score fair">71</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill fair" data-width="71"></div></div>
+        <div class="item-detail">21/33 pages have 100% alt text coverage. But 5 pages have 0% alt text: /founder, /property-management-services, /industrial-space, /warehouse-space, and /villas.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Heading Structure</span>
+          <span class="item-score good">82</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="82"></div></div>
+        <div class="item-detail">Every page has exactly one H1 with proper H2/H3 hierarchy. Minor issue: homepage has duplicate H3 tags in the services section. Blog H1s match titles (missed optimization).</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Mobile Performance</span>
+          <span class="item-score fair">65</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill fair" data-width="65"></div></div>
+        <div class="item-detail">Next.js with image optimization and 120ms TTFB. 164KB initial HTML payload is heavier than ideal for mobile. No preconnect/prefetch hints for third-party resources.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Desktop Performance</span>
+          <span class="item-score good">82</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="82"></div></div>
+        <div class="item-detail">Excellent TTFB of 120ms. nginx/1.24.0 on Ubuntu with Next.js. DNS resolution in 2.5ms, full page load in 177ms. Server infrastructure is well-optimized.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Content Depth</span>
+          <span class="item-score poor">45</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill poor" data-width="45"></div></div>
+        <div class="item-detail">Only 33 pages and 9 blog posts. Service pages have good depth (~2,300 words avg) but blog posts average just ~1,200 words. No glossary, case studies, or educational content.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Internal Linking</span>
+          <span class="item-score good">82</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="82"></div></div>
+        <div class="item-detail">Average 37 internal links per page. Strong navigation structure. 39 unique internal paths from homepage. No orphan pages detected in sitemap.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">E-E-A-T / Social Proof</span>
+          <span class="item-score fair">58</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill fair" data-width="58"></div></div>
+        <div class="item-detail">Founder page with 20+ years experience. "700+ clients" claim. Physical address and phone number. 5 social channels. Missing: customer testimonials, author bylines on blog posts, case studies.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Core Web Vitals</span>
+          <span class="item-score fair">65</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill fair" data-width="65"></div></div>
+        <div class="item-detail">TTFB passes at 120ms. Next.js Image component helps LCP. No CrUX field data available (site too new/small). Missing preconnect hints may slow FCP.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Security &amp; Basics</span>
+          <span class="item-score good">95</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="95"></div></div>
+        <div class="item-detail">HTTPS enabled. robots.txt configured. XML sitemap with 33 URLs. Canonical URLs on most pages. www-to-non-www 301 redirect working. Old URLs properly 308-redirect.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">AI / AEO Readiness</span>
+          <span class="item-score poor">42</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill poor" data-width="42"></div></div>
+        <div class="item-detail">AI crawlers are not blocked in robots.txt (good). But near-zero structured data, limited content depth, and no FAQ schema means AI answer engines have little to cite from.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- STRENGTHS -->
+<section class="section" id="strengths">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">03 / Your Strengths</div>
+      <h2 class="section-title">Login Realty has built a<br>strong technical foundation</h2>
+      <p class="section-desc">
+        Before diving into opportunities, here is what Login Realty does well. These are genuine competitive advantages that most CRE firms in India lack.
+      </p>
+    </div>
+
+    <div class="findings-grid reveal">
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>Lightning-Fast Server Response</h3>
+        <p>120ms TTFB and 177ms full page load. nginx/1.24.0 on Ubuntu serves the Next.js application with excellent performance. DNS resolves in 2.5ms. This is faster than most enterprise CRE sites and gives Login Realty a strong Core Web Vitals foundation.</p>
+      </div>
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>Deep Service Page Content</h3>
+        <p>11 service pages averaging ~2,300 words each with proper heading hierarchy. Pages like /global-capability-centers (3,350 words), /property-consultants (3,000 words), and /lease-advisory (2,900 words) provide genuine depth that competitors' thin pages cannot match.</p>
+      </div>
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>Excellent Internal Linking</h3>
+        <p>Average 37 internal links per page with 39 unique internal paths reachable from the homepage. The navigation structure covers services, property types, and blog &mdash; no orphan pages. This helps search engines discover and understand every page on the site.</p>
+      </div>
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>Smart Migration from Old Site</h3>
+        <p>Old URL paths (www.loginrealty.com/about-us, /services, /career) properly 308-redirect to the new Next.js URL structure. The www-to-non-www redirect is correctly configured. This preserves link equity from the old site and prevents broken links for existing visitors.</p>
+      </div>
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>Complete Social Sharing Tags</h3>
+        <p>Homepage has full Open Graph (og:title, og:description, og:image with 1200x630 dimensions) and Twitter Card (summary_large_image) implementation. @Login_Realty Twitter handle linked. Active presence on LinkedIn, Instagram, YouTube, Facebook, and X.</p>
+      </div>
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>AI Crawler Friendly</h3>
+        <p>No AI crawlers are blocked in robots.txt &mdash; GPTBot, ClaudeBot, PerplexityBot, and Google-Extended can all access and index the site. With the right structured data and content depth, Login Realty can become a cited source in AI answer engines for Bangalore CRE queries.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- THE CONTENT OPPORTUNITY -->
+<section class="section" id="opportunity">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">04 / The Content Opportunity</div>
+      <h2 class="section-title">Where to invest to capture<br>thousands of organic visitors</h2>
+      <p class="section-desc">
+        Login Realty's unique advantage is GCC advisory expertise &mdash; only Vestian competes directly in this space. The content strategy should lean into this niche while building out broader Bangalore CRE content that captures traffic at every stage of the buyer journey.
+      </p>
+    </div>
+
+    <div class="opportunity-cards reveal">
+      <div class="opp-card">
+        <div class="opp-number">01</div>
+        <span class="opp-tag">GCC Content Hub</span>
+        <h3>Own the GCC setup narrative in India</h3>
+        <p>Only Login Realty and Vestian offer GCC advisory. Build a comprehensive GCC content hub: "Complete Guide to Setting Up a GCC in India", "GCC Costs in Bangalore vs Hyderabad vs Chennai", "Top IT Parks for GCC in Bangalore 2026". This is a low-competition, high-intent keyword cluster.</p>
+      </div>
+      <div class="opp-card">
+        <div class="opp-number">02</div>
+        <span class="opp-tag">City Guides</span>
+        <h3>Dominate Bangalore commercial real estate searches</h3>
+        <p>Create location-specific guides: "Best Office Spaces in Electronic City", "Warehouse for Rent in Peenya Industrial Area", "IT Parks Near Whitefield". Address Advisors already does this with city-specific landing pages &mdash; Login Realty needs to match and exceed this strategy.</p>
+      </div>
+      <div class="opp-card">
+        <div class="opp-number">03</div>
+        <span class="opp-tag">Educational Content</span>
+        <h3>Build a commercial real estate knowledge base</h3>
+        <p>Scale from 9 blog posts to 100+. Target high-volume keywords: "commercial lease agreement guide", "property management best practices", "NRI real estate investment India". Your existing blog on NRI currency fluctuation shows the right approach &mdash; now scale it across all your service areas.</p>
+      </div>
+    </div>
+
+    <div class="stat-callout reveal" style="margin-top: 40px; border-left-color: var(--accent-cyan);">
+      <div class="stat-num" style="color: var(--accent-cyan);">11x</div>
+      <div class="stat-text">
+        <strong>Scaling from 9 blog posts to 100+ would give Login Realty 11x more organic entry points.</strong> Combined with GCC content (a niche only Vestian competes in) and Bangalore location pages (where Address Advisors leads), this strategy targets traffic from every stage of the commercial real estate buyer journey: research, comparison, and ready-to-contact.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TECHNICAL QUICK FIXES -->
+<section class="section" id="fixes">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">05 / Technical Quick Fixes</div>
+      <h2 class="section-title">One-time fixes your dev<br>team handles in 1&ndash;2 weeks</h2>
+      <p class="section-desc">
+        These are targeted, high-impact items that will measurably improve organic performance. Most require no ongoing effort &mdash; fix once and move on.
+      </p>
+    </div>
+
+    <div class="checklist reveal">
+      <div class="checklist-item">
+        <div class="checklist-icon fail">!</div>
+        <div><strong>Add JSON-LD schema to all 33 pages</strong> &mdash; only /global-capability-centers has structured data. Add Organization + LocalBusiness on homepage, Service schema on service pages, Article + FAQ schema on blog posts, BreadcrumbList sitewide. This is the single highest-impact technical fix.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon fail">!</div>
+        <div><strong>Fix zombie URL: /about-us.php returns 404</strong> &mdash; Google still indexes the old www.loginrealty.com/about-us.php URL, which resolves to a 404 on the new site. Add a 301 redirect from /about-us.php to /about. Also verify no other old .php URLs are indexed.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon fail">!</div>
+        <div><strong>Fix title tag typo on /property-types/villas</strong> &mdash; title reads "Login Reality" instead of "Login Realty." Also fix the URL/content mismatch on /property-management-services where the title says "Asset Management" but URL says "property-management-services."</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon warn">!</div>
+        <div><strong>Optimize generic title tags on 5 core pages</strong> &mdash; "About Us" (8 chars), "Contact Us" (10 chars), "Careers" (7 chars), "Real Estate Insights &amp; Blog" (28 chars), "Property Types in Bangalore" (28 chars). Add brand name and target keywords: e.g., "About Login Realty | Commercial Real Estate Advisory in India."</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon warn">!</div>
+        <div><strong>Shorten 7 blog post titles to under 60 chars</strong> &mdash; titles like "Animation and Gaming Studios: Specialized Office Space Requirements in Bangalore" (89 chars) will be truncated in Google SERPs. Trim to 50&ndash;60 chars while preserving the primary keyword.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon warn">!</div>
+        <div><strong>Add alt text to images on 5 pages with 0% coverage</strong> &mdash; /founder, /property-management-services, /industrial-space, /warehouse-space, and /villas have zero image alt text. Add keyword-relevant, descriptive alt attributes for accessibility and image search.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon warn">!</div>
+        <div><strong>Fix meta description lengths on 17 pages</strong> &mdash; 8 pages exceed 160 chars (will be truncated by Google) and 9 pages are under 120 chars (wasted SERP space). Aim for 140&ndash;155 chars with a call-to-action.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon warn">!</div>
+        <div><strong>Add security headers</strong> &mdash; missing Strict-Transport-Security (HSTS), X-Content-Type-Options, X-Frame-Options, and Referrer-Policy. Also remove the X-Powered-By: Next.js header to avoid exposing server technology.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon warn">!</div>
+        <div><strong>Install Google Tag Manager and Facebook Pixel</strong> &mdash; GA4 is present but GTM is missing. GTM simplifies future tag management. Add Facebook Pixel for retargeting commercial real estate leads across social.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon warn">!</div>
+        <div><strong>Add preconnect hints for third-party resources</strong> &mdash; no resource hints found. Add preconnect for Google Fonts, Google Tag Manager, and LinkedIn Insight to reduce connection overhead and improve FCP.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon pass">&#10003;</div>
+        <div><strong>HTTPS, robots.txt, sitemap, www redirect, AI access, viewport meta</strong> &mdash; all correctly configured. Old URL redirects are working. Canonical URLs present on most pages. No action needed on these fundamentals.</div>
+      </div>
+    </div>
+
+    <div class="stat-callout reveal" style="margin-top: 32px; border-left-color: var(--accent-yellow);">
+      <div class="stat-num" style="color: var(--accent-yellow);">1-2 wk</div>
+      <div class="stat-text">
+        <strong>Estimated effort for all technical fixes above.</strong> Schema markup is the biggest item (templated across page types in Next.js). Title/meta/alt fixes are content updates. Security headers are a one-line nginx config change. These run in parallel with content creation.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COMPETITIVE COMPARISON -->
+<section class="section" id="comparison">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">06 / Competitive Comparison</div>
+      <h2 class="section-title">How Login Realty compares<br>in India's CRE advisory space</h2>
+      <p class="section-desc">
+        We crawled five competitors in India's commercial real estate advisory market. Vestian dominates on content volume (462 articles). The Guardians and Address Advisors invest in content marketing. Prudential Realty and XRE Consultants have weak web presences &mdash; opportunities to leapfrog.
+      </p>
+    </div>
+
+    <div class="reveal" style="overflow-x: auto;">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>Login Realty</th>
+            <th>Vestian</th>
+            <th>Address Advisors</th>
+            <th>The Guardians</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight-row">
+            <td>Total Pages</td>
+            <td><span class="status-icon red"></span>33</td>
+            <td><span class="status-icon green"></span>797</td>
+            <td><span class="status-icon yellow"></span>101</td>
+            <td><span class="status-icon yellow"></span>147</td>
+          </tr>
+          <tr>
+            <td>Blog / Content Volume</td>
+            <td><span class="status-icon red"></span>9 posts</td>
+            <td><span class="status-icon green"></span>462 articles</td>
+            <td><span class="status-icon yellow"></span>53 posts</td>
+            <td><span class="status-icon green"></span>118 articles</td>
+          </tr>
+          <tr>
+            <td>Content Depth (Avg Words)</td>
+            <td><span class="status-icon green"></span>~2,300 (services)</td>
+            <td><span class="status-icon yellow"></span>Varies</td>
+            <td><span class="status-icon yellow"></span>~1,000</td>
+            <td><span class="status-icon yellow"></span>~800-1,200</td>
+          </tr>
+          <tr class="highlight-row">
+            <td>Schema Markup</td>
+            <td><span class="status-icon red"></span>1 page only</td>
+            <td><span class="status-icon green"></span>Organization</td>
+            <td><span class="status-icon green"></span>Org + Article + RealEstateAgent</td>
+            <td><span class="status-icon green"></span>Org + Product + Breadcrumb</td>
+          </tr>
+          <tr>
+            <td>GCC Advisory</td>
+            <td><span class="status-icon green"></span>Yes (key differentiator)</td>
+            <td><span class="status-icon green"></span>Yes</td>
+            <td><span class="status-icon red"></span>No</td>
+            <td><span class="status-icon red"></span>No</td>
+          </tr>
+          <tr>
+            <td>Industrial / Warehouse</td>
+            <td><span class="status-icon green"></span>Yes</td>
+            <td><span class="status-icon green"></span>Yes</td>
+            <td><span class="status-icon green"></span>Yes</td>
+            <td><span class="status-icon red"></span>No</td>
+          </tr>
+          <tr class="highlight-row">
+            <td>Platform / Tech Stack</td>
+            <td><span class="status-icon green"></span>Next.js + React</td>
+            <td><span class="status-icon green"></span>Webflow</td>
+            <td><span class="status-icon yellow"></span>Joomla</td>
+            <td><span class="status-icon yellow"></span>WordPress</td>
+          </tr>
+          <tr>
+            <td>Analytics Tracking</td>
+            <td><span class="status-icon yellow"></span>GA4 + LinkedIn</td>
+            <td><span class="status-icon green"></span>Full stack</td>
+            <td><span class="status-icon yellow"></span>Basic</td>
+            <td><span class="status-icon yellow"></span>Basic</td>
+          </tr>
+          <tr>
+            <td>HTTPS / TLS</td>
+            <td><span class="status-icon green"></span>Valid</td>
+            <td><span class="status-icon green"></span>Valid</td>
+            <td><span class="status-icon green"></span>Valid</td>
+            <td><span class="status-icon green"></span>Valid</td>
+          </tr>
+          <tr>
+            <td>Tenant Representation</td>
+            <td><span class="status-icon green"></span>Yes</td>
+            <td><span class="status-icon green"></span>Yes (tenant-only)</td>
+            <td><span class="status-icon red"></span>No</td>
+            <td><span class="status-icon red"></span>No</td>
+          </tr>
+          <tr class="highlight-row">
+            <td>Server Response (TTFB)</td>
+            <td><span class="status-icon green"></span>120ms</td>
+            <td><span class="status-icon green"></span>CDN-backed</td>
+            <td><span class="status-icon yellow"></span>Moderate</td>
+            <td><span class="status-icon yellow"></span>Moderate</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- THE PROPOSAL: TWO TRACKS -->
+<section class="section" id="proposal">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">07 / The Proposal</div>
+      <h2 class="section-title">Two parallel tracks to<br>dominate Bangalore CRE search</h2>
+      <p class="section-desc">
+        Login Realty's technical foundation is solid. The next phase: scale content to match competitors while closing the technical gaps that leave organic performance on the table. These tracks run in parallel for maximum velocity.
+      </p>
+    </div>
+
+    <div class="tracks-grid reveal">
+      <div class="track-card track-content">
+        <span class="track-badge content">Track A &mdash; Start Now</span>
+        <h3>Content Production with TheStacc</h3>
+        <div class="track-subtitle">Begin immediately. First articles live in 1-2 weeks.</div>
+        <div class="track-timeline">
+          <div class="track-step">
+            <div class="step-week">Week 1-2</div>
+            <div class="step-desc">Keyword gap analysis targeting GCC setup, Bangalore office space, commercial lease, and industrial/warehouse keywords. Map 150+ target keywords across content clusters.</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Week 3-4</div>
+            <div class="step-desc">First batch of 15-20 SEO-optimized articles: GCC guides ("Setting Up a GCC in Bangalore: Complete Guide"), location pages ("IT Parks in Whitefield"), and comparison content ("Warehouse Space in Peenya vs Jigani").</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Month 2-3</div>
+            <div class="step-desc">Scale to 50-60 new articles. Build out NRI investment guides, lease advisory content, market insight reports, and property type deep dives. Create case study content from the 700+ client base.</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Ongoing</div>
+            <div class="step-desc">Performance monitoring via GSC and GA4. Optimize position 11-20 keywords. Refresh and expand existing content. Target 100+ total blog posts by month 6.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="track-card track-tech">
+        <span class="track-badge tech">Track B &mdash; One-Time</span>
+        <h3>Technical SEO Fixes</h3>
+        <div class="track-subtitle">1-2 weeks of development work. Done once.</div>
+        <div class="track-timeline">
+          <div class="track-step">
+            <div class="step-week">Day 1-2</div>
+            <div class="step-desc">Implement JSON-LD schema templates in Next.js: Organization + LocalBusiness on homepage, Service on service pages, Article on blog posts, BreadcrumbList sitewide, FAQPage where applicable.</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Day 3-4</div>
+            <div class="step-desc">Fix title tags (generic cores, blog truncation, villas typo). Fix meta description lengths. Add alt text to images on 5 zero-coverage pages. Fix /property-management-services title/URL mismatch.</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Day 5-6</div>
+            <div class="step-desc">Add 301 redirect for /about-us.php zombie URL. Install GTM + Facebook Pixel. Add preconnect hints. Configure security headers in nginx (HSTS, X-Content-Type-Options, X-Frame-Options).</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Day 7-10</div>
+            <div class="step-desc">Verify Google Search Console property. Submit updated sitemap. Request re-indexing of fixed pages. Monitor crawl stats for errors. Validate schema with Rich Results Test.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTED IMPACT -->
+<section class="section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">08 / Projected Impact</div>
+      <h2 class="section-title">Where Login Realty lands<br>in 6 months</h2>
+      <p class="section-desc">
+        Projections based on Bangalore commercial real estate search volumes, competitor benchmarks, and the compound effect of scaling content while fixing technical foundations.
+      </p>
+    </div>
+
+    <div class="reveal">
+      <div class="projection-grid">
+        <div class="projection-card">
+          <div class="proj-label">Indexed Pages</div>
+          <div class="proj-current">33</div>
+          <div class="proj-target">150+</div>
+          <div class="proj-note">New blog posts, GCC guides, location pages, and case studies</div>
+        </div>
+        <div class="projection-card">
+          <div class="proj-label">Monthly Organic Sessions</div>
+          <div class="proj-current">~200</div>
+          <div class="proj-target">5,000+</div>
+          <div class="proj-note">Based on Bangalore CRE keyword volumes and content scaling</div>
+        </div>
+        <div class="projection-card">
+          <div class="proj-label">Keywords Ranking (Top 20)</div>
+          <div class="proj-current">~50</div>
+          <div class="proj-target">500+</div>
+          <div class="proj-note">GCC, office space, warehouse, lease advisory keyword clusters</div>
+        </div>
+        <div class="projection-card">
+          <div class="proj-label">SEO Audit Score</div>
+          <div class="proj-current">61</div>
+          <div class="proj-target">85+</div>
+          <div class="proj-note">After schema, title fixes, content scaling, and analytics optimization</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label" style="text-align: center;">Ready to own Bangalore CRE search?</div>
+      <h2 class="section-title">Start publishing content<br>this week</h2>
+      <p class="section-desc">
+        TheStacc runs the entire content pipeline: keyword research, competitor gap analysis, article generation, and performance tracking. Your first batch of SEO-optimized commercial real estate content can be live within 2 weeks.
+      </p>
+      <a href="https://www.thestacc.com" target="_blank" class="cta-btn">
+        Start Your Content Engine
+        <span class="arrow">&rarr;</span>
+      </a>
+      <br>
+      <a href="mailto:hello@thestacc.com" class="cta-secondary">Or email us at hello@thestacc.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="container">
+  <footer class="footer">
+    <span class="footer-text">Prepared by TheStacc / March 2026 / Confidential</span>
+    <a href="https://www.thestacc.com" class="footer-link" target="_blank">thestacc.com</a>
+  </footer>
+</div>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Animate score bars
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const bars = entry.target.querySelectorAll('.score-bar-fill');
+      bars.forEach(bar => {
+        const width = bar.getAttribute('data-width');
+        setTimeout(() => { bar.style.width = width + '%'; }, 300);
+      });
+      barObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('.scorecard-grid').forEach(el => barObserver.observe(el));
+
+// Animate gap bars
+const gapObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const bars = entry.target.querySelectorAll('.gap-bar-fill');
+      bars.forEach((bar, i) => {
+        const width = bar.getAttribute('data-width');
+        setTimeout(() => { bar.style.width = width + '%'; }, 200 + i * 150);
+      });
+      gapObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('.gap-bars').forEach(el => gapObserver.observe(el));
+
+// Animate score ring
+const ringObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const fill = entry.target.querySelector('.score-ring-fill');
+      if (fill) setTimeout(() => { fill.classList.add('animate'); }, 500);
+      ringObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.score-ring-wrapper').forEach(el => ringObserver.observe(el));
+
+// Nav scroll effect
+const nav = document.querySelector('.nav');
+window.addEventListener('scroll', () => {
+  nav.style.borderBottomColor = window.scrollY > 100 ? 'rgba(42,42,58,0.5)' : 'rgba(30,30,46,1)';
+}, { passive: true });
+</script>
+
+</body>
+</html>

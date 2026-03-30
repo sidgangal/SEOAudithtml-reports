@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Audit Report: SurgePV | TheStacc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #12121a;
+  --bg-card: #16161f;
+  --bg-elevated: #1c1c28;
+  --border: #2a2a3a;
+  --border-subtle: #1e1e2e;
+  --text-primary: #e8e8f0;
+  --text-secondary: #9494a8;
+  --text-muted: #6a6a80;
+  --accent-red: #ff4d4d;
+  --accent-orange: #ff8c42;
+  --accent-yellow: #ffd84d;
+  --accent-green: #4dff91;
+  --accent-blue: #4d9fff;
+  --accent-cyan: #4dfff0;
+  --accent-purple: #a78bfa;
+  --score-critical: #ff4d4d;
+  --score-poor: #ff8c42;
+  --score-fair: #ffd84d;
+  --score-good: #4dff91;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+/* NAV */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 16px 32px; display: flex; justify-content: space-between; align-items: center;
+  backdrop-filter: blur(20px); background: rgba(10,10,15,0.8);
+  border-bottom: 1px solid var(--border-subtle); transition: opacity 0.3s ease;
+}
+.nav-brand { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; color: var(--text-primary); text-decoration: none; letter-spacing: -0.02em; }
+.nav-brand span { color: var(--text-muted); font-weight: 400; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.3s ease; letter-spacing: 0.02em; }
+.nav-links a:hover { color: var(--text-primary); }
+
+/* HERO */
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; position: relative; padding: 80px 0; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(77,255,145,0.06) 0%, transparent 70%); pointer-events: none; }
+.hero::after { content: ''; position: absolute; bottom: -100px; left: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(77,255,145,0.04) 0%, transparent 70%); pointer-events: none; }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 100px; font-size: 13px; color: var(--text-secondary); letter-spacing: 0.05em; text-transform: uppercase; font-weight: 500; margin-bottom: 40px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.2s; }
+.hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-green); animation: pulse-dot 2s ease infinite; }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.hero h1 { font-family: 'Instrument Serif', serif; font-size: clamp(48px, 7vw, 96px); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 32px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.4s; }
+.hero h1 em { font-style: italic; color: var(--accent-green); }
+.hero-subtitle { font-size: 20px; color: var(--text-secondary); max-width: 640px; line-height: 1.7; margin-bottom: 48px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.6s; }
+.hero-meta { display: flex; gap: 48px; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.8s ease forwards 0.8s; }
+.hero-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.hero-meta-item .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 600; }
+.hero-meta-item .value { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--text-secondary); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+/* SECTIONS */
+.section { padding: 100px 0; position: relative; }
+.section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-muted); font-weight: 600; margin-bottom: 12px; font-family: 'JetBrains Mono', monospace; }
+.section-title { font-family: 'Instrument Serif', serif; font-size: clamp(32px, 4vw, 52px); font-weight: 400; line-height: 1.15; margin-bottom: 20px; letter-spacing: -0.01em; }
+.section-desc { font-size: 17px; color: var(--text-secondary); max-width: 640px; line-height: 1.7; margin-bottom: 56px; }
+.divider { height: 1px; background: var(--border-subtle); margin: 0; }
+
+/* SCORE RING */
+.score-hero { display: flex; align-items: center; gap: 64px; margin-bottom: 64px; flex-wrap: wrap; }
+.score-ring-wrapper { position: relative; flex-shrink: 0; }
+.score-ring { width: 220px; height: 220px; transform: rotate(-90deg); }
+.score-ring-bg { fill: none; stroke: var(--border); stroke-width: 8; }
+.score-ring-fill { fill: none; stroke: var(--accent-green); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 628; stroke-dashoffset: 628; transition: stroke-dashoffset 2s cubic-bezier(0.4, 0, 0.2, 1); }
+.score-ring-fill.animate { stroke-dashoffset: 100; }
+.score-number { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.score-number .num { font-family: 'JetBrains Mono', monospace; font-size: 56px; font-weight: 600; color: var(--accent-green); line-height: 1; }
+.score-number .out-of { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+.score-summary { flex: 1; min-width: 300px; }
+.score-summary h3 { font-family: 'Instrument Serif', serif; font-size: 28px; font-weight: 400; margin-bottom: 16px; color: var(--accent-green); }
+.score-summary p { color: var(--text-secondary); font-size: 16px; line-height: 1.7; margin-bottom: 24px; }
+
+/* VERDICT PILLS */
+.verdict-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.verdict-pill { padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; }
+.verdict-pill.good { background: rgba(77,255,145,0.12); color: var(--accent-green); border: 1px solid rgba(77,255,145,0.2); }
+.verdict-pill.warning { background: rgba(255,140,66,0.12); color: var(--accent-orange); border: 1px solid rgba(255,140,66,0.2); }
+.verdict-pill.critical { background: rgba(255,77,77,0.12); color: var(--accent-red); border: 1px solid rgba(255,77,77,0.2); }
+.verdict-pill.fair { background: rgba(255,216,77,0.12); color: var(--accent-yellow); border: 1px solid rgba(255,216,77,0.2); }
+
+/* SCORECARD GRID */
+.scorecard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px; background: var(--border-subtle); border-radius: 16px; overflow: hidden; }
+.scorecard-item { background: var(--bg-card); padding: 28px; display: flex; flex-direction: column; gap: 16px; transition: background 0.3s ease; }
+.scorecard-item:hover { background: var(--bg-elevated); }
+.scorecard-item .item-header { display: flex; justify-content: space-between; align-items: flex-start; }
+.scorecard-item .item-name { font-size: 14px; font-weight: 500; color: var(--text-secondary); }
+.scorecard-item .item-score { font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 600; }
+.scorecard-item .item-score.critical { color: var(--score-critical); }
+.scorecard-item .item-score.poor { color: var(--score-poor); }
+.scorecard-item .item-score.fair { color: var(--score-fair); }
+.scorecard-item .item-score.good { color: var(--score-good); }
+.score-bar { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.score-bar-fill { height: 100%; border-radius: 2px; transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1); width: 0; }
+.score-bar-fill.critical { background: var(--score-critical); }
+.score-bar-fill.poor { background: var(--score-poor); }
+.score-bar-fill.fair { background: var(--score-fair); }
+.score-bar-fill.good { background: var(--score-good); }
+.scorecard-item .item-detail { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+/* CONTENT GAP BARS */
+.gap-bars { display: flex; flex-direction: column; gap: 20px; margin-top: 40px; }
+.gap-bar-item { display: flex; align-items: center; gap: 20px; }
+.gap-bar-label { flex-shrink: 0; width: 180px; font-size: 14px; font-weight: 500; color: var(--text-secondary); text-align: right; }
+.gap-bar-label.highlight { color: var(--accent-green); }
+.gap-bar-track { flex: 1; height: 40px; background: var(--bg-card); border-radius: 8px; overflow: hidden; position: relative; }
+.gap-bar-fill { height: 100%; border-radius: 8px; display: flex; align-items: center; justify-content: flex-end; padding-right: 16px; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; color: var(--bg-primary); transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1); }
+.gap-bar-fill.yellow { background: rgba(255,216,77,0.7); }
+.gap-bar-fill.red { background: rgba(255,77,77,0.7); }
+.gap-bar-fill.green { background: rgba(77,255,145,0.5); }
+.gap-bar-fill.blue { background: rgba(77,159,255,0.5); }
+.gap-bar-fill.cyan { background: rgba(77,255,240,0.4); }
+.gap-bar-fill.purple { background: rgba(167,139,250,0.5); }
+.gap-bar-count { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--text-muted); flex-shrink: 0; width: 140px; }
+
+/* STAT CALLOUT */
+.stat-callout { display: flex; align-items: center; gap: 24px; padding: 24px 32px; background: var(--bg-card); border-left: 3px solid var(--accent-red); border-radius: 0 12px 12px 0; margin: 32px 0; }
+.stat-callout .stat-num { font-family: 'JetBrains Mono', monospace; font-size: 36px; font-weight: 700; color: var(--accent-red); white-space: nowrap; }
+.stat-callout .stat-text { font-size: 15px; color: var(--text-secondary); line-height: 1.5; }
+
+/* FINDINGS GRID */
+.findings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
+.finding-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 32px; position: relative; overflow: hidden; transition: border-color 0.3s ease, transform 0.3s ease; }
+.finding-card:hover { border-color: var(--border); transform: translateY(-2px); }
+.finding-severity { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 16px; font-family: 'JetBrains Mono', monospace; }
+.finding-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 12px; line-height: 1.3; }
+.finding-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+/* OPPORTUNITY CARDS */
+.opportunity-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+.opp-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 32px; transition: border-color 0.3s ease; }
+.opp-card:hover { border-color: var(--accent-cyan); }
+.opp-number { font-family: 'JetBrains Mono', monospace; font-size: 48px; font-weight: 600; color: var(--border); line-height: 1; margin-bottom: 16px; }
+.opp-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+.opp-card .opp-tag { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 16px; background: rgba(77,255,240,0.08); color: var(--accent-cyan); border: 1px solid rgba(77,255,240,0.15); }
+.opp-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+/* CHECKLIST */
+.checklist { display: flex; flex-direction: column; gap: 8px; margin-top: 32px; }
+.checklist-item { display: flex; align-items: flex-start; gap: 14px; padding: 16px 20px; background: var(--bg-card); border-radius: 10px; font-size: 14px; color: var(--text-secondary); line-height: 1.5; border: 1px solid var(--border-subtle); }
+.checklist-icon { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 13px; font-weight: 700; }
+.checklist-icon.fail { background: rgba(255,77,77,0.15); color: var(--accent-red); }
+.checklist-icon.pass { background: rgba(77,255,145,0.15); color: var(--accent-green); }
+.checklist-icon.warn { background: rgba(255,216,77,0.15); color: var(--accent-yellow); }
+
+/* COMPARISON TABLE */
+.comparison-table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--bg-card); border-radius: 16px; overflow: hidden; border: 1px solid var(--border-subtle); }
+.comparison-table th { padding: 16px 24px; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 600; background: var(--bg-elevated); border-bottom: 1px solid var(--border-subtle); font-family: 'JetBrains Mono', monospace; }
+.comparison-table td { padding: 16px 24px; font-size: 14px; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); }
+.comparison-table tr:last-child td { border-bottom: none; }
+.comparison-table tr:hover td { background: rgba(255,255,255,0.02); }
+.comparison-table .highlight-row td { background: rgba(77,255,145,0.04); }
+.status-icon { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; }
+.status-icon.red { background: var(--accent-red); }
+.status-icon.yellow { background: var(--accent-yellow); }
+.status-icon.green { background: var(--accent-green); }
+
+/* TRACKS */
+.tracks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.track-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 40px; position: relative; overflow: hidden; }
+.track-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.track-card.track-content::before { background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue)); }
+.track-card.track-tech::before { background: linear-gradient(90deg, var(--accent-yellow), var(--accent-orange)); }
+.track-badge { display: inline-block; padding: 4px 12px; border-radius: 100px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 20px; font-family: 'JetBrains Mono', monospace; }
+.track-badge.content { background: rgba(77,255,240,0.1); color: var(--accent-cyan); border: 1px solid rgba(77,255,240,0.2); }
+.track-badge.tech { background: rgba(255,216,77,0.1); color: var(--accent-yellow); border: 1px solid rgba(255,216,77,0.2); }
+.track-card h3 { font-size: 22px; font-weight: 600; margin-bottom: 8px; }
+.track-card .track-subtitle { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+.track-timeline { display: flex; flex-direction: column; gap: 16px; }
+.track-step { display: flex; gap: 14px; align-items: flex-start; }
+.track-step .step-week { flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: var(--text-muted); width: 80px; padding-top: 2px; }
+.track-step .step-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+
+/* PROJECTION GRID */
+.projection-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border-subtle); border-radius: 16px; overflow: hidden; }
+.projection-card { background: var(--bg-card); padding: 40px; }
+.projection-card .proj-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; font-family: 'JetBrains Mono', monospace; }
+.projection-card .proj-current { font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 600; color: var(--text-muted); text-decoration: line-through; margin-bottom: 4px; }
+.projection-card .proj-target { font-family: 'JetBrains Mono', monospace; font-size: 36px; font-weight: 700; color: var(--accent-green); }
+.projection-card .proj-note { font-size: 13px; color: var(--text-muted); margin-top: 8px; }
+
+/* CONTENT STATS */
+.content-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--border-subtle); border-radius: 12px; overflow: hidden; margin: 48px 0; }
+.content-stat { background: var(--bg-card); padding: 24px; text-align: center; }
+.content-stat .cs-num { font-family: 'JetBrains Mono', monospace; font-size: 32px; font-weight: 600; color: var(--text-primary); line-height: 1; }
+.content-stat .cs-label { font-size: 12px; color: var(--text-muted); margin-top: 8px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* CTA */
+.cta-section { padding: 120px 0; text-align: center; position: relative; }
+.cta-section::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 800px; height: 800px; background: radial-gradient(circle, rgba(77,159,255,0.06) 0%, transparent 60%); pointer-events: none; }
+.cta-section .section-title { max-width: 700px; margin: 0 auto 24px; }
+.cta-section .section-desc { max-width: 560px; margin: 0 auto 48px; text-align: center; }
+.cta-btn { display: inline-flex; align-items: center; gap: 12px; padding: 18px 40px; background: var(--text-primary); color: var(--bg-primary); border: none; border-radius: 100px; font-size: 16px; font-weight: 600; cursor: pointer; text-decoration: none; transition: transform 0.3s ease, box-shadow 0.3s ease; font-family: 'DM Sans', sans-serif; }
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(232,232,240,0.15); }
+.cta-btn .arrow { transition: transform 0.3s ease; }
+.cta-btn:hover .arrow { transform: translateX(4px); }
+.cta-secondary { display: inline-block; margin-top: 20px; font-size: 14px; color: var(--text-muted); text-decoration: none; transition: color 0.3s ease; }
+.cta-secondary:hover { color: var(--text-secondary); }
+
+/* FOOTER */
+.footer { padding: 48px 0; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-text { font-size: 13px; color: var(--text-muted); }
+.footer-link { font-size: 13px; color: var(--text-secondary); text-decoration: none; transition: color 0.3s ease; }
+.footer-link:hover { color: var(--text-primary); }
+
+/* SCROLL ANIMATIONS */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .container { padding: 0 20px; }
+  .hero { padding: 120px 0 60px; }
+  .hero-meta { gap: 24px; }
+  .score-hero { gap: 32px; }
+  .findings-grid { grid-template-columns: 1fr; }
+  .projection-grid { grid-template-columns: 1fr; }
+  .content-stats { grid-template-columns: repeat(2, 1fr); }
+  .tracks-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .comparison-table { font-size: 12px; }
+  .comparison-table th, .comparison-table td { padding: 12px 16px; }
+  .gap-bar-label { width: 100px; font-size: 12px; }
+  .gap-bar-count { width: 100px; font-size: 11px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#" class="nav-brand">TheStacc <span>/ audit</span></a>
+  <ul class="nav-links">
+    <li><a href="#content-gap">Content Gap</a></li>
+    <li><a href="#scorecard">Scorecard</a></li>
+    <li><a href="#strengths">Strengths</a></li>
+    <li><a href="#opportunity">Opportunity</a></li>
+    <li><a href="#fixes">Quick Fixes</a></li>
+    <li><a href="#comparison">Comparison</a></li>
+    <li><a href="#proposal">Proposal</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      SEO Growth Audit
+    </div>
+    <h1>SurgePV is <em>dominating</em><br>the solar software<br>content race</h1>
+    <p class="hero-subtitle">
+      With 1,063 indexed pages, 6 analytics platforms, enterprise-grade security headers, and 12+ schema types, SurgePV has the strongest SEO infrastructure in the solar design software category. One strategic shift &mdash; unblocking AI crawlers &mdash; would open an entirely new traffic channel that competitors are already capturing.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="label">Prepared by</span>
+        <span class="value">TheStacc</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Date</span>
+        <span class="value">March 2026</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Pages Audited</span>
+        <span class="value">1,063 pages</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Overall Score</span>
+        <span class="value" style="color: var(--accent-green)">84 / 100</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTENT GAP -->
+<section class="section" id="content-gap">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">01 / The Content Landscape</div>
+      <h2 class="section-title">SurgePV is now neck-and-neck<br>with Aurora Solar on blog volume</h2>
+      <p class="section-desc">
+        With 280+ blog posts, 399 glossary terms, 296 best-solar-software directory pages, 55 head-to-head comparisons, 36 free tools, 35 software reviews, and 9 learning hubs &mdash; SurgePV has built the most diversified content library in the solar design software space. Blog volume has grown nearly 4x since last audit and is now within striking distance of Aurora Solar's 289 posts.
+      </p>
+    </div>
+
+    <div class="gap-bars reveal">
+      <div class="gap-bar-item">
+        <div class="gap-bar-label highlight">SurgePV</div>
+        <div class="gap-bar-track"><div class="gap-bar-fill green" data-width="58" style="width: 0;">280+</div></div>
+        <div class="gap-bar-count">280+ blog posts</div>
+      </div>
+      <div class="gap-bar-item">
+        <div class="gap-bar-label">Aurora Solar</div>
+        <div class="gap-bar-track"><div class="gap-bar-fill blue" data-width="60" style="width: 0;">289</div></div>
+        <div class="gap-bar-count">289 blog posts</div>
+      </div>
+      <div class="gap-bar-item">
+        <div class="gap-bar-label">OpenSolar</div>
+        <div class="gap-bar-track"><div class="gap-bar-fill cyan" data-width="100" style="width: 0;">486</div></div>
+        <div class="gap-bar-count">486 blog posts</div>
+      </div>
+    </div>
+
+    <div class="content-stats reveal">
+      <div class="content-stat">
+        <div class="cs-num">1,063</div>
+        <div class="cs-label">Total Pages</div>
+      </div>
+      <div class="content-stat">
+        <div class="cs-num">399</div>
+        <div class="cs-label">Glossary Terms</div>
+      </div>
+      <div class="content-stat">
+        <div class="cs-num">296</div>
+        <div class="cs-label">Directory Pages</div>
+      </div>
+      <div class="content-stat">
+        <div class="cs-num">36</div>
+        <div class="cs-label">Free Tools</div>
+      </div>
+    </div>
+
+    <div class="stat-callout reveal" style="margin-top: 48px; border-left-color: var(--accent-green);">
+      <div class="stat-num" style="color: var(--accent-green);">7x</div>
+      <div class="stat-text">
+        <strong>SurgePV produces 7x more content types than the average solar software competitor.</strong> Blog posts, glossary terms, learning hubs, comparison pages, directory listings, review pages, head-to-head comparisons, and free calculators create a content ecosystem that captures traffic at every stage of the buyer journey. The next frontier: surpass OpenSolar (486 posts) to claim the #1 blog volume position.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MASTER SCORECARD -->
+<section class="section" id="scorecard">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">02 / Scorecard Overview</div>
+      <h2 class="section-title">Current SEO health: 84 out of 100</h2>
+      <p class="section-desc">
+        We evaluated SurgePV across 14 SEO dimensions. Content depth, schema implementation, analytics, and security are all exceptional. The primary opportunity is unblocking AI crawlers for AEO visibility and optimizing mobile homepage performance.
+      </p>
+    </div>
+
+    <div class="score-hero reveal">
+      <div class="score-ring-wrapper">
+        <svg class="score-ring" viewBox="0 0 220 220">
+          <circle class="score-ring-bg" cx="110" cy="110" r="100"/>
+          <circle class="score-ring-fill" cx="110" cy="110" r="100"/>
+        </svg>
+        <div class="score-number">
+          <span class="num">84</span>
+          <span class="out-of">out of 100</span>
+        </div>
+      </div>
+      <div class="score-summary">
+        <h3>Category-Leading Foundation, Strategic Opportunity Ahead</h3>
+        <p>
+          SurgePV scores in the top tier across content depth, schema markup, analytics, and security. Since the last audit, analytics tracking has gone from zero to best-in-class (6 platforms). The biggest untapped opportunity: AI crawlers are now blocked, cutting SurgePV off from ChatGPT, Perplexity, and other AI answer engines that drive growing referral traffic.
+        </p>
+        <div class="verdict-pills">
+          <span class="verdict-pill good">Schema: 12+ Types</span>
+          <span class="verdict-pill good">Analytics: 6 Platforms</span>
+          <span class="verdict-pill good">Content: 1,063 Pages</span>
+          <span class="verdict-pill good">Security: Enterprise-Grade</span>
+          <span class="verdict-pill critical">AI Crawlers: Blocked</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scorecard-grid reveal">
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Title Tags</span>
+          <span class="item-score good">85</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="85"></div></div>
+        <div class="item-detail">Most pages have keyword-rich titles within 50-60 chars. Blog posts use year modifiers (2026). Feature pages have clear product-focused titles. Minor: a few titles exceed length limit.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Meta Descriptions</span>
+          <span class="item-score good">75</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="75"></div></div>
+        <div class="item-detail">Present on blog, glossary, hub, tools, reviews, compare, and best-solar-software pages. Likely missing on /solar-designing and /shadow-analysis feature pages. Well-written with CTAs where present.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Schema Markup</span>
+          <span class="item-score good">95</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="95"></div></div>
+        <div class="item-detail">12+ schema types: Organization, SoftwareApplication with pricing, FAQPage, BreadcrumbList, CollectionPage, ItemList, BlogPosting, AggregateRating (4.8/5, 150 reviews), Person, WebSite.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Analytics Tracking</span>
+          <span class="item-score good">95</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="95"></div></div>
+        <div class="item-detail">6 analytics tools detected: GA4 (G-0J00QRGWYQ), Ahrefs Analytics, Microsoft Clarity, Zoho PageSense, Reb2b visitor tracking, Meta/Facebook Pixel. Comprehensive measurement stack.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Image Alt Text</span>
+          <span class="item-score fair">65</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill fair" data-width="65"></div></div>
+        <div class="item-detail">Feature page images have descriptive alt text (e.g., "Clara AI assistant analyzing solar project data"). Logo images (/images/logo.svg) still lack alt attributes. Blog images use schema ImageObject.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Heading Structure</span>
+          <span class="item-score good">82</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="82"></div></div>
+        <div class="item-detail">Most pages have single H1 with clean H2/H3 hierarchy. Homepage has 2 H1 tags. Feature pages have keyword-rich H1s. Blog posts have excellent heading structure with proper nesting.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Mobile Performance</span>
+          <span class="item-score fair">70</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill fair" data-width="70"></div></div>
+        <div class="item-detail">Homepage remains the bottleneck with heavy hero images and JS bundles. Blog posts perform well on mobile. Cloudflare CDN helps with edge caching. Preconnect hints detected for GTM/GA.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Desktop Performance</span>
+          <span class="item-score good">95</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="95"></div></div>
+        <div class="item-detail">Cloudflare CDN with HTTP/2, edge caching, and preconnect hints. WebP images throughout. Pages load near-instantly on desktop. Blog pages also score excellent on desktop.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Content Depth</span>
+          <span class="item-score good">97</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="97"></div></div>
+        <div class="item-detail">280+ blog posts, 399 glossary terms, 296 directory pages, 55 comparison pages, 36 free tools, 35 reviews, 9 learning hubs with 89+ chapters and 300+ resources. Industry-leading content volume.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Internal Linking</span>
+          <span class="item-score good">88</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="88"></div></div>
+        <div class="item-detail">40+ internal links per page. Hub-spoke architecture connecting blog, glossary, tools, comparisons. Navigation covers features, solutions, resources. Footer includes installer directory and social links.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">E-E-A-T / Social Proof</span>
+          <span class="item-score good">90</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="90"></div></div>
+        <div class="item-detail">6 named authors with credentials. 3 co-founders on About page. 500+ customers, 70,000+ projects, 18+ countries. Client testimonials (MedSolar Italia, Nordic Energy, NipponSolar). 4 global offices.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Core Web Vitals</span>
+          <span class="item-score fair">60</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill fair" data-width="60"></div></div>
+        <div class="item-detail">Desktop CWV passing. Mobile homepage LCP and TBT remain issues. CLS appears stable (no layout shift indicators detected). Blog pages pass all CWV thresholds on both platforms.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Security &amp; Basics</span>
+          <span class="item-score good">92</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="92"></div></div>
+        <div class="item-detail">HTTPS with HSTS preload. Full CSP policy. X-Frame-Options: DENY. Permissions-Policy restricting camera/mic/geo. Referrer-Policy. X-Content-Type-Options. Cloudflare CDN. Sitemap with 1,063 URLs.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">AI / AEO Readiness</span>
+          <span class="item-score critical">30</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill critical" data-width="30"></div></div>
+        <div class="item-detail">robots.txt blocks GPTBot, ClaudeBot, Google-Extended, CCBot, Bytespider, Amazonbot, and meta-externalagent. Content-Signal header: ai-train=no. SurgePV's content is invisible to AI answer engines.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- STRENGTHS -->
+<section class="section" id="strengths">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">03 / Your Strengths</div>
+      <h2 class="section-title">SurgePV has built the strongest<br>SEO infrastructure in the category</h2>
+      <p class="section-desc">
+        Since the last audit, SurgePV has resolved its biggest weakness (analytics) and continued scaling content at an aggressive pace. These are your competitive moats.
+      </p>
+    </div>
+
+    <div class="findings-grid reveal">
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>Comprehensive Analytics Stack</h3>
+        <p>6 analytics platforms running simultaneously: GA4 for organic traffic measurement, Ahrefs for SEO monitoring, Microsoft Clarity for heatmaps and session replay, Zoho PageSense for conversion optimization, Reb2b for B2B visitor identification, and Meta Pixel for retargeting. This was the #1 critical issue in the last audit and is now fully resolved.</p>
+      </div>
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>Industry-Leading Schema Implementation</h3>
+        <p>12+ schema types across the site: Organization with 4 global offices, SoftwareApplication with pricing tiers, FAQPage on feature and pricing pages, BreadcrumbList for navigation, CollectionPage with ItemList on directories, AggregateRating (4.8/5, 150 reviews), BlogPosting, Person for authors, and WebSite. Rich result eligibility across multiple SERP features.</p>
+      </div>
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>Most Diversified Content Library in Category</h3>
+        <p>1,063 pages spanning 8 content types: 280+ blog posts, 399 glossary terms, 296 best-solar-software directory pages, 55 head-to-head comparisons, 36 free calculators, 35 software reviews, 9 multi-chapter learning hubs (89 chapters, 300+ resources), and 6 author pages. No competitor matches this breadth.</p>
+      </div>
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>Enterprise-Grade Security Headers</h3>
+        <p>Full Content Security Policy with strict source allowlisting. HSTS with preload and includeSubDomains. X-Frame-Options: DENY prevents clickjacking. Permissions-Policy restricts camera, microphone, geolocation, and payment APIs. Referrer-Policy: strict-origin-when-cross-origin. X-Content-Type-Options: nosniff. This exceeds most enterprise SaaS sites.</p>
+      </div>
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>Strong E-E-A-T and Social Proof</h3>
+        <p>6 named authors with credentials and professional bios. 3 co-founders with decade-long solar engineering background (Heaven Designs, 50+ engineers, hundreds of MW delivered). Client testimonials from named professionals at real companies. 500+ customers, 70,000+ projects, 18+ countries, 4 global offices.</p>
+      </div>
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>Multi-Language International SEO</h3>
+        <p>9 language versions: English, Spanish, Portuguese, German, Arabic, French, Turkish, Italian, and Polish. Localized URL structure (/es/, /de/, /ar/) with proper language routing. Combined with country-specific directory pages across 90+ nations, SurgePV has the broadest international organic reach in the solar software space.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- THE CONTENT OPPORTUNITY -->
+<section class="section" id="opportunity">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">04 / The Content Opportunity</div>
+      <h2 class="section-title">Where to invest next to<br>own the #1 position outright</h2>
+      <p class="section-desc">
+        SurgePV is within striking distance of the top blog volume position. The next phase: surpass OpenSolar's 486 posts, unlock AI answer engine visibility, and turn your massive content library into measurable pipeline.
+      </p>
+    </div>
+
+    <div class="opportunity-cards reveal">
+      <div class="opp-card">
+        <div class="opp-number">01</div>
+        <span class="opp-tag">Blog Volume</span>
+        <h3>Scale from 280 to 500+ blog posts</h3>
+        <p>You have closed the gap with Aurora Solar (289 posts) and are now within reach of OpenSolar (486 posts). With your content depth advantage (5,000+ word averages vs competitors' 800-1,200 words), pushing past 500 posts would give SurgePV the largest and deepest content library in the category. Prioritize: region-specific guides, tool companion content, and case studies.</p>
+      </div>
+      <div class="opp-card">
+        <div class="opp-number">02</div>
+        <span class="opp-tag">AI Visibility</span>
+        <h3>Unblock AI crawlers for AEO traffic</h3>
+        <p>SurgePV currently blocks GPTBot, ClaudeBot, Google-Extended, and 6 other AI crawlers. This means your 1,063 pages of expert solar content are invisible to ChatGPT, Perplexity, Claude, and Google AI Overviews. With the best structured data and deepest content in the category, unblocking these crawlers would make SurgePV a top citation source in AI answer engines.</p>
+      </div>
+      <div class="opp-card">
+        <div class="opp-number">03</div>
+        <span class="opp-tag">Product-Led Content</span>
+        <h3>Turn 36 free tools into lead magnets</h3>
+        <p>Your 36 free calculators (solar sizing, ROI, wire sizing, battery sizing, etc.) are powerful SEO assets. Create companion blog posts for each: "How to Size a Solar System (Calculator + Guide)", "Solar ROI Calculator: Complete Methodology". Each calculator page should capture emails and funnel users toward the SurgePV demo.</p>
+      </div>
+    </div>
+
+    <div class="stat-callout reveal" style="margin-top: 40px; border-left-color: var(--accent-cyan);">
+      <div class="stat-num" style="color: var(--accent-cyan);">2x</div>
+      <div class="stat-text">
+        <strong>Scaling from 280 to 500+ blog posts while unblocking AI crawlers would make SurgePV the most visible solar design software brand across both traditional search and AI answer engines.</strong> Your content depth, 12+ schema types, and FAQ markup are exactly what AI systems look for when selecting citation sources. The infrastructure is built &mdash; now unlock the full reach.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TECHNICAL QUICK FIXES -->
+<section class="section" id="fixes">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">05 / Technical Quick Fixes</div>
+      <h2 class="section-title">Targeted fixes to push<br>past 90 on the scorecard</h2>
+      <p class="section-desc">
+        Your technical foundation is strong &mdash; better than most competitors. These items are the remaining gaps between 84 and a 90+ score.
+      </p>
+    </div>
+
+    <div class="checklist reveal">
+      <div class="checklist-item">
+        <div class="checklist-icon fail">!</div>
+        <div><strong>Unblock AI crawlers in robots.txt</strong> &mdash; GPTBot, ClaudeBot, Google-Extended, CCBot, Bytespider, Amazonbot, and meta-externalagent are all blocked with Disallow: /. The Content-Signal header sets ai-train=no, which prevents training but also limits citation. Consider allowing GPTBot and Google-Extended while keeping the training restriction &mdash; this enables AI answer engine visibility without consenting to model training.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon fail">!</div>
+        <div><strong>Optimize mobile homepage performance</strong> &mdash; the homepage has heavy hero images and JS bundles that slow mobile load times. Blog posts perform well on mobile, so the issue is homepage-specific. Audit hero images (convert to WebP, proper sizing), lazy-load below-fold content, and defer non-critical JavaScript. Target LCP under 2.5s on mobile.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon warn">!</div>
+        <div><strong>Fix dual H1 tags on homepage</strong> &mdash; the homepage has two H1 tags: "Built for Solar Installers &amp; EPCs" and "Design, Manage &amp; Close your solar projects with Confidence". Consolidate into one keyword-rich H1. Move the secondary heading to H2. Most other pages have correct single-H1 structure.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon warn">!</div>
+        <div><strong>Add meta descriptions to feature pages</strong> &mdash; /solar-designing and /shadow-analysis likely missing meta descriptions based on extraction analysis. These are high-value product pages that deserve custom 150-160 character descriptions with CTAs to drive click-through from SERPs.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon warn">!</div>
+        <div><strong>Add alt text to logo images</strong> &mdash; /images/logo.svg and /images/logo-white.svg lack alt attributes. Feature page images now have good descriptive alt text (e.g., "Clara AI assistant analyzing solar project data"), but logo images need "SurgePV" alt text for accessibility compliance.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon warn">!</div>
+        <div><strong>Add sitemap reference to robots.txt</strong> &mdash; the robots.txt has crawler directives and Content-Signal headers but no Sitemap: directive pointing to the XML sitemap. Adding Sitemap: https://www.surgepv.com/sitemap.xml helps search engines discover the sitemap directly from robots.txt.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon pass">&#10003;</div>
+        <div><strong>Analytics tracking: fully resolved</strong> &mdash; GA4, Ahrefs Analytics, Microsoft Clarity, Zoho PageSense, Reb2b, and Meta Pixel are all active. This was the #1 critical finding in the last audit and is now best-in-class. No action needed.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon pass">&#10003;</div>
+        <div><strong>HTTPS, security headers, CDN, schema, sitemap, multi-language</strong> &mdash; all correctly configured and enterprise-grade. HSTS with preload, full CSP, X-Frame-Options: DENY, Permissions-Policy, HTTP/2 via Cloudflare. SurgePV's security posture exceeds most competitors.</div>
+      </div>
+    </div>
+
+    <div class="stat-callout reveal" style="margin-top: 32px; border-left-color: var(--accent-yellow);">
+      <div class="stat-num" style="color: var(--accent-yellow);">3 days</div>
+      <div class="stat-text">
+        <strong>Estimated effort for all fixes above.</strong> AI crawler unblocking is a robots.txt edit (minutes). Meta descriptions and alt text are content updates. The mobile LCP fix may require image optimization or JS bundle analysis. These run in parallel with content creation.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COMPETITIVE COMPARISON -->
+<section class="section" id="comparison">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">06 / Competitive Comparison</div>
+      <h2 class="section-title">How SurgePV compares<br>in the solar software space</h2>
+      <p class="section-desc">
+        We crawled two major competitors in the solar design software market. SurgePV leads on content diversity, schema depth, analytics, and security. Aurora Solar leads on blog publishing history. OpenSolar leads on blog volume.
+      </p>
+    </div>
+
+    <div class="reveal" style="overflow-x: auto;">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>SurgePV</th>
+            <th>Aurora Solar</th>
+            <th>OpenSolar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight-row">
+            <td>Total Sitemap URLs</td>
+            <td><span class="status-icon green"></span>1,063</td>
+            <td><span class="status-icon yellow"></span>~800+ (9 sitemaps)</td>
+            <td><span class="status-icon green"></span>1,047</td>
+          </tr>
+          <tr>
+            <td>Blog Posts</td>
+            <td><span class="status-icon green"></span>280+ posts</td>
+            <td><span class="status-icon green"></span>289 posts</td>
+            <td><span class="status-icon green"></span>486 posts</td>
+          </tr>
+          <tr>
+            <td>Content Depth (Avg Words)</td>
+            <td><span class="status-icon green"></span>~5,000+</td>
+            <td><span class="status-icon yellow"></span>~1,500-2,500</td>
+            <td><span class="status-icon red"></span>~800-1,000</td>
+          </tr>
+          <tr class="highlight-row">
+            <td>Schema Markup Types</td>
+            <td><span class="status-icon green"></span>12+ types</td>
+            <td><span class="status-icon yellow"></span>4 types (WordPress/Yoast)</td>
+            <td><span class="status-icon yellow"></span>Unknown</td>
+          </tr>
+          <tr>
+            <td>Glossary / Knowledge Base</td>
+            <td><span class="status-icon green"></span>399 terms + 9 hubs</td>
+            <td><span class="status-icon yellow"></span>Academy subdomain</td>
+            <td><span class="status-icon red"></span>None detected</td>
+          </tr>
+          <tr>
+            <td>Free Tools / Calculators</td>
+            <td><span class="status-icon green"></span>36 tools</td>
+            <td><span class="status-icon yellow"></span>Limited</td>
+            <td><span class="status-icon red"></span>None</td>
+          </tr>
+          <tr>
+            <td>Software Reviews</td>
+            <td><span class="status-icon green"></span>35 reviews</td>
+            <td><span class="status-icon red"></span>None</td>
+            <td><span class="status-icon red"></span>None</td>
+          </tr>
+          <tr>
+            <td>Head-to-Head Comparisons</td>
+            <td><span class="status-icon green"></span>55 comparisons</td>
+            <td><span class="status-icon yellow"></span>HelioScope vs PVsyst only</td>
+            <td><span class="status-icon red"></span>None</td>
+          </tr>
+          <tr class="highlight-row">
+            <td>Multi-Language</td>
+            <td><span class="status-icon green"></span>9 languages</td>
+            <td><span class="status-icon yellow"></span>English primary</td>
+            <td><span class="status-icon yellow"></span>2 languages (EN, ES)</td>
+          </tr>
+          <tr>
+            <td>Analytics Tracking</td>
+            <td><span class="status-icon green"></span>6 platforms (GA4, Clarity, etc.)</td>
+            <td><span class="status-icon green"></span>GA4 + GTM + HubSpot</td>
+            <td><span class="status-icon yellow"></span>Basic</td>
+          </tr>
+          <tr>
+            <td>Security Headers</td>
+            <td><span class="status-icon green"></span>Full CSP + HSTS + X-Frame</td>
+            <td><span class="status-icon yellow"></span>Basic</td>
+            <td><span class="status-icon red"></span>HTTP downgrade detected</td>
+          </tr>
+          <tr>
+            <td>E-E-A-T Signals</td>
+            <td><span class="status-icon green"></span>6 authors + credentials</td>
+            <td><span class="status-icon green"></span>Author bylines + case studies</td>
+            <td><span class="status-icon yellow"></span>Basic</td>
+          </tr>
+          <tr>
+            <td>CMS / Platform</td>
+            <td><span class="status-icon green"></span>Custom (Cloudflare Pages)</td>
+            <td><span class="status-icon yellow"></span>WordPress</td>
+            <td><span class="status-icon yellow"></span>Custom</td>
+          </tr>
+          <tr class="highlight-row">
+            <td>AI Crawler Access</td>
+            <td><span class="status-icon red"></span>Blocked (9 AI crawlers)</td>
+            <td><span class="status-icon yellow"></span>Not explicitly configured</td>
+            <td><span class="status-icon yellow"></span>Not explicitly configured</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- THE PROPOSAL: TWO TRACKS -->
+<section class="section" id="proposal">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">07 / The Proposal</div>
+      <h2 class="section-title">Two parallel tracks to<br>own solar SEO outright</h2>
+      <p class="section-desc">
+        SurgePV's content foundation is already category-leading. The next phase: surpass OpenSolar on blog volume, unlock AI answer engine traffic, and optimize the remaining technical gaps.
+      </p>
+    </div>
+
+    <div class="tracks-grid reveal">
+      <div class="track-card track-content">
+        <span class="track-badge content">Track A &mdash; Start Now</span>
+        <h3>Content Scaling with TheStacc</h3>
+        <div class="track-subtitle">Begin immediately. First articles live in 1-2 weeks.</div>
+        <div class="track-timeline">
+          <div class="track-step">
+            <div class="step-week">Week 1-2</div>
+            <div class="step-desc">Keyword gap analysis: identify high-volume solar design keywords where OpenSolar (486 posts) ranks but SurgePV doesn't. Map 250+ target keywords across product-led, how-to, and regional clusters.</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Week 3-4</div>
+            <div class="step-desc">First batch of 20-25 SEO-optimized articles: tool companion guides (36 calculators need companion content), regional deep-dives ("Solar Design Software for German MCS Standards"), and case study content from existing customer testimonials.</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Month 2-3</div>
+            <div class="step-desc">Scale to 80-100 new articles. Build out AEO-optimized FAQ content targeting AI answer engine citations. Expand learning hubs with new chapters. Create comparison content for all 55 head-to-head pages.</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Ongoing</div>
+            <div class="step-desc">Performance monitoring via GA4 + Ahrefs. Optimize position 11-20 keywords. Refresh dated content. Target 500+ total blog posts by month 6, making SurgePV the largest and deepest content library in the entire solar software category.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="track-card track-tech">
+        <span class="track-badge tech">Track B &mdash; One-Time</span>
+        <h3>Technical Optimization</h3>
+        <div class="track-subtitle">2-3 days of development work. Done once.</div>
+        <div class="track-timeline">
+          <div class="track-step">
+            <div class="step-week">Day 1</div>
+            <div class="step-desc">Update robots.txt: allow GPTBot and Google-Extended for AI answer engine visibility while maintaining ai-train=no Content-Signal. Add Sitemap: directive. This one change unlocks an entirely new traffic channel.</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Day 2</div>
+            <div class="step-desc">Fix mobile homepage performance: audit hero images, lazy-load below-fold content, defer non-critical JS. Target LCP under 2.5s on mobile. Blog pages already pass &mdash; issue is homepage-specific.</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Day 3</div>
+            <div class="step-desc">Consolidate dual H1 on homepage. Add meta descriptions to /solar-designing and /shadow-analysis. Add alt text to logo images. Verify canonical URLs on all feature pages and add OG tags where missing.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTED IMPACT -->
+<section class="section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">08 / Projected Impact</div>
+      <h2 class="section-title">Where SurgePV lands<br>in 6 months</h2>
+      <p class="section-desc">
+        Projections based on solar design software keyword volumes, current content trajectory, and the compound effect of unlocking AI answer engine traffic while scaling content.
+      </p>
+    </div>
+
+    <div class="reveal">
+      <div class="projection-grid">
+        <div class="projection-card">
+          <div class="proj-label">Blog Posts</div>
+          <div class="proj-current">280</div>
+          <div class="proj-target">500+</div>
+          <div class="proj-note">Surpass OpenSolar (486) to claim #1 blog volume in the category</div>
+        </div>
+        <div class="projection-card">
+          <div class="proj-label">Monthly Organic Sessions</div>
+          <div class="proj-current">Measurable via GA4</div>
+          <div class="proj-target">40,000+</div>
+          <div class="proj-note">Based on keyword volumes across 9 languages + AI referral traffic</div>
+        </div>
+        <div class="projection-card">
+          <div class="proj-label">AI Answer Engine Citations</div>
+          <div class="proj-current">0 (blocked)</div>
+          <div class="proj-target">High</div>
+          <div class="proj-note">Unblocking AI crawlers + best schema = top citation source</div>
+        </div>
+        <div class="projection-card">
+          <div class="proj-label">SEO Audit Score</div>
+          <div class="proj-current">84</div>
+          <div class="proj-target">95+</div>
+          <div class="proj-note">After AI crawler unblock, mobile LCP fix, and meta description cleanup</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label" style="text-align: center;">Ready to own the #1 position?</div>
+      <h2 class="section-title">Start publishing content<br>this week</h2>
+      <p class="section-desc">
+        TheStacc runs the entire content pipeline: keyword research, competitor gap analysis, article generation, and performance tracking. Your first batch of SEO-optimized solar content can be live within 2 weeks.
+      </p>
+      <a href="https://www.thestacc.com" target="_blank" class="cta-btn">
+        Start Your Content Engine
+        <span class="arrow">&rarr;</span>
+      </a>
+      <br>
+      <a href="mailto:hello@thestacc.com" class="cta-secondary">Or email us at hello@thestacc.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="container">
+  <footer class="footer">
+    <span class="footer-text">Prepared by TheStacc / March 2026 / Confidential</span>
+    <a href="https://www.thestacc.com" class="footer-link" target="_blank">thestacc.com</a>
+  </footer>
+</div>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Animate score bars
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const bars = entry.target.querySelectorAll('.score-bar-fill');
+      bars.forEach(bar => {
+        const width = bar.getAttribute('data-width');
+        setTimeout(() => { bar.style.width = width + '%'; }, 300);
+      });
+      barObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('.scorecard-grid').forEach(el => barObserver.observe(el));
+
+// Animate gap bars
+const gapObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const bars = entry.target.querySelectorAll('.gap-bar-fill');
+      bars.forEach((bar, i) => {
+        const width = bar.getAttribute('data-width');
+        setTimeout(() => { bar.style.width = width + '%'; }, 200 + i * 150);
+      });
+      gapObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('.gap-bars').forEach(el => gapObserver.observe(el));
+
+// Animate score ring
+const ringObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const fill = entry.target.querySelector('.score-ring-fill');
+      if (fill) setTimeout(() => { fill.classList.add('animate'); }, 500);
+      ringObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.score-ring-wrapper').forEach(el => ringObserver.observe(el));
+
+// Nav scroll effect
+const nav = document.querySelector('.nav');
+window.addEventListener('scroll', () => {
+  nav.style.borderBottomColor = window.scrollY > 100 ? 'rgba(42,42,58,0.5)' : 'rgba(30,30,46,1)';
+}, { passive: true });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Audit Report: Blur India | TheStacc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #12121a;
+  --bg-card: #16161f;
+  --bg-elevated: #1c1c28;
+  --border: #2a2a3a;
+  --border-subtle: #1e1e2e;
+  --text-primary: #e8e8f0;
+  --text-secondary: #9494a8;
+  --text-muted: #6a6a80;
+  --accent-red: #ff4d4d;
+  --accent-orange: #ff8c42;
+  --accent-yellow: #ffd84d;
+  --accent-green: #4dff91;
+  --accent-blue: #4d9fff;
+  --accent-cyan: #4dfff0;
+  --accent-purple: #a78bfa;
+  --score-critical: #ff4d4d;
+  --score-poor: #ff8c42;
+  --score-fair: #ffd84d;
+  --score-good: #4dff91;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+/* NAV */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 16px 32px; display: flex; justify-content: space-between; align-items: center;
+  backdrop-filter: blur(20px); background: rgba(10,10,15,0.8);
+  border-bottom: 1px solid var(--border-subtle); transition: opacity 0.3s ease;
+}
+.nav-brand { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; color: var(--text-primary); text-decoration: none; letter-spacing: -0.02em; }
+.nav-brand span { color: var(--text-muted); font-weight: 400; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.3s ease; letter-spacing: 0.02em; }
+.nav-links a:hover { color: var(--text-primary); }
+
+/* HERO */
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; position: relative; padding: 80px 0; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(255,140,66,0.06) 0%, transparent 70%); pointer-events: none; }
+.hero::after { content: ''; position: absolute; bottom: -100px; left: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(255,140,66,0.04) 0%, transparent 70%); pointer-events: none; }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 100px; font-size: 13px; color: var(--text-secondary); letter-spacing: 0.05em; text-transform: uppercase; font-weight: 500; margin-bottom: 40px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.2s; }
+.hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-orange); animation: pulse-dot 2s ease infinite; }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.hero h1 { font-family: 'Instrument Serif', serif; font-size: clamp(48px, 7vw, 96px); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 32px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.4s; }
+.hero h1 em { font-style: italic; color: var(--accent-orange); }
+.hero-subtitle { font-size: 20px; color: var(--text-secondary); max-width: 640px; line-height: 1.7; margin-bottom: 48px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.6s; }
+.hero-meta { display: flex; gap: 48px; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.8s ease forwards 0.8s; }
+.hero-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.hero-meta-item .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 600; }
+.hero-meta-item .value { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--text-secondary); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+/* SECTIONS */
+.section { padding: 100px 0; position: relative; }
+.section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-muted); font-weight: 600; margin-bottom: 12px; font-family: 'JetBrains Mono', monospace; }
+.section-title { font-family: 'Instrument Serif', serif; font-size: clamp(32px, 4vw, 52px); font-weight: 400; line-height: 1.15; margin-bottom: 20px; letter-spacing: -0.01em; }
+.section-desc { font-size: 17px; color: var(--text-secondary); max-width: 640px; line-height: 1.7; margin-bottom: 56px; }
+.divider { height: 1px; background: var(--border-subtle); margin: 0; }
+
+/* SCORE RING */
+.score-hero { display: flex; align-items: center; gap: 64px; margin-bottom: 64px; flex-wrap: wrap; }
+.score-ring-wrapper { position: relative; flex-shrink: 0; }
+.score-ring { width: 220px; height: 220px; transform: rotate(-90deg); }
+.score-ring-bg { fill: none; stroke: var(--border); stroke-width: 8; }
+.score-ring-fill { fill: none; stroke: var(--accent-orange); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 628; stroke-dashoffset: 628; transition: stroke-dashoffset 2s cubic-bezier(0.4, 0, 0.2, 1); }
+.score-ring-fill.animate { stroke-dashoffset: 320; }
+.score-number { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.score-number .num { font-family: 'JetBrains Mono', monospace; font-size: 56px; font-weight: 600; color: var(--accent-orange); line-height: 1; }
+.score-number .out-of { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+.score-summary { flex: 1; min-width: 300px; }
+.score-summary h3 { font-family: 'Instrument Serif', serif; font-size: 28px; font-weight: 400; margin-bottom: 16px; color: var(--accent-orange); }
+.score-summary p { color: var(--text-secondary); font-size: 16px; line-height: 1.7; margin-bottom: 24px; }
+
+/* VERDICT PILLS */
+.verdict-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.verdict-pill { padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; }
+.verdict-pill.good { background: rgba(77,255,145,0.12); color: var(--accent-green); border: 1px solid rgba(77,255,145,0.2); }
+.verdict-pill.warning { background: rgba(255,140,66,0.12); color: var(--accent-orange); border: 1px solid rgba(255,140,66,0.2); }
+.verdict-pill.critical { background: rgba(255,77,77,0.12); color: var(--accent-red); border: 1px solid rgba(255,77,77,0.2); }
+.verdict-pill.fair { background: rgba(255,216,77,0.12); color: var(--accent-yellow); border: 1px solid rgba(255,216,77,0.2); }
+
+/* SCORECARD GRID */
+.scorecard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px; background: var(--border-subtle); border-radius: 16px; overflow: hidden; }
+.scorecard-item { background: var(--bg-card); padding: 28px; display: flex; flex-direction: column; gap: 16px; transition: background 0.3s ease; }
+.scorecard-item:hover { background: var(--bg-elevated); }
+.scorecard-item .item-header { display: flex; justify-content: space-between; align-items: flex-start; }
+.scorecard-item .item-name { font-size: 14px; font-weight: 500; color: var(--text-secondary); }
+.scorecard-item .item-score { font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 600; }
+.scorecard-item .item-score.critical { color: var(--score-critical); }
+.scorecard-item .item-score.poor { color: var(--score-poor); }
+.scorecard-item .item-score.fair { color: var(--score-fair); }
+.scorecard-item .item-score.good { color: var(--score-good); }
+.score-bar { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.score-bar-fill { height: 100%; border-radius: 2px; transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1); width: 0; }
+.score-bar-fill.critical { background: var(--score-critical); }
+.score-bar-fill.poor { background: var(--score-poor); }
+.score-bar-fill.fair { background: var(--score-fair); }
+.score-bar-fill.good { background: var(--score-good); }
+.scorecard-item .item-detail { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+/* CONTENT GAP BARS */
+.gap-bars { display: flex; flex-direction: column; gap: 20px; margin-top: 40px; }
+.gap-bar-item { display: flex; align-items: center; gap: 20px; }
+.gap-bar-label { flex-shrink: 0; width: 180px; font-size: 14px; font-weight: 500; color: var(--text-secondary); text-align: right; }
+.gap-bar-label.highlight { color: var(--accent-red); }
+.gap-bar-track { flex: 1; height: 40px; background: var(--bg-card); border-radius: 8px; overflow: hidden; position: relative; }
+.gap-bar-fill { height: 100%; border-radius: 8px; display: flex; align-items: center; justify-content: flex-end; padding-right: 16px; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; color: var(--bg-primary); transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1); }
+.gap-bar-fill.yellow { background: rgba(255,216,77,0.7); }
+.gap-bar-fill.red { background: rgba(255,77,77,0.7); }
+.gap-bar-fill.green { background: rgba(77,255,145,0.5); }
+.gap-bar-fill.blue { background: rgba(77,159,255,0.5); }
+.gap-bar-fill.cyan { background: rgba(77,255,240,0.4); }
+.gap-bar-fill.purple { background: rgba(167,139,250,0.5); }
+.gap-bar-count { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--text-muted); flex-shrink: 0; width: 140px; }
+
+/* STAT CALLOUT */
+.stat-callout { display: flex; align-items: center; gap: 24px; padding: 24px 32px; background: var(--bg-card); border-left: 3px solid var(--accent-orange); border-radius: 0 12px 12px 0; margin: 32px 0; }
+.stat-callout .stat-num { font-family: 'JetBrains Mono', monospace; font-size: 36px; font-weight: 700; color: var(--accent-orange); white-space: nowrap; }
+.stat-callout .stat-text { font-size: 15px; color: var(--text-secondary); line-height: 1.5; }
+
+/* FINDINGS GRID (Strengths) */
+.findings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
+.finding-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 32px; position: relative; overflow: hidden; transition: border-color 0.3s ease, transform 0.3s ease; }
+.finding-card:hover { border-color: var(--border); transform: translateY(-2px); }
+.finding-severity { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 16px; font-family: 'JetBrains Mono', monospace; }
+.finding-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 12px; line-height: 1.3; }
+.finding-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+/* OPPORTUNITY CARDS */
+.opportunity-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+.opp-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 32px; transition: border-color 0.3s ease; }
+.opp-card:hover { border-color: var(--accent-cyan); }
+.opp-number { font-family: 'JetBrains Mono', monospace; font-size: 48px; font-weight: 600; color: var(--border); line-height: 1; margin-bottom: 16px; }
+.opp-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+.opp-card .opp-tag { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 16px; background: rgba(77,255,240,0.08); color: var(--accent-cyan); border: 1px solid rgba(77,255,240,0.15); }
+.opp-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+/* CHECKLIST */
+.checklist { display: flex; flex-direction: column; gap: 8px; margin-top: 32px; }
+.checklist-item { display: flex; align-items: flex-start; gap: 14px; padding: 16px 20px; background: var(--bg-card); border-radius: 10px; font-size: 14px; color: var(--text-secondary); line-height: 1.5; border: 1px solid var(--border-subtle); }
+.checklist-icon { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 13px; font-weight: 700; }
+.checklist-icon.fail { background: rgba(255,77,77,0.15); color: var(--accent-red); }
+.checklist-icon.pass { background: rgba(77,255,145,0.15); color: var(--accent-green); }
+.checklist-icon.warn { background: rgba(255,216,77,0.15); color: var(--accent-yellow); }
+
+/* COMPARISON TABLE */
+.comparison-table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--bg-card); border-radius: 16px; overflow: hidden; border: 1px solid var(--border-subtle); }
+.comparison-table th { padding: 16px 24px; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 600; background: var(--bg-elevated); border-bottom: 1px solid var(--border-subtle); font-family: 'JetBrains Mono', monospace; }
+.comparison-table td { padding: 16px 24px; font-size: 14px; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); }
+.comparison-table tr:last-child td { border-bottom: none; }
+.comparison-table tr:hover td { background: rgba(255,255,255,0.02); }
+.comparison-table .highlight-row td { background: rgba(255,140,66,0.04); }
+.status-icon { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; }
+.status-icon.red { background: var(--accent-red); }
+.status-icon.yellow { background: var(--accent-yellow); }
+.status-icon.green { background: var(--accent-green); }
+
+/* TRACKS */
+.tracks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.track-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 40px; position: relative; overflow: hidden; }
+.track-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.track-card.track-content::before { background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue)); }
+.track-card.track-tech::before { background: linear-gradient(90deg, var(--accent-yellow), var(--accent-orange)); }
+.track-badge { display: inline-block; padding: 4px 12px; border-radius: 100px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 20px; font-family: 'JetBrains Mono', monospace; }
+.track-badge.content { background: rgba(77,255,240,0.1); color: var(--accent-cyan); border: 1px solid rgba(77,255,240,0.2); }
+.track-badge.tech { background: rgba(255,216,77,0.1); color: var(--accent-yellow); border: 1px solid rgba(255,216,77,0.2); }
+.track-card h3 { font-size: 22px; font-weight: 600; margin-bottom: 8px; }
+.track-card .track-subtitle { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+.track-timeline { display: flex; flex-direction: column; gap: 16px; }
+.track-step { display: flex; gap: 14px; align-items: flex-start; }
+.track-step .step-week { flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: var(--text-muted); width: 80px; padding-top: 2px; }
+.track-step .step-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+
+/* PROJECTION GRID */
+.projection-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border-subtle); border-radius: 16px; overflow: hidden; }
+.projection-card { background: var(--bg-card); padding: 40px; }
+.projection-card .proj-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; font-family: 'JetBrains Mono', monospace; }
+.projection-card .proj-current { font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 600; color: var(--text-muted); text-decoration: line-through; margin-bottom: 4px; }
+.projection-card .proj-target { font-family: 'JetBrains Mono', monospace; font-size: 36px; font-weight: 700; color: var(--accent-green); }
+.projection-card .proj-note { font-size: 13px; color: var(--text-muted); margin-top: 8px; }
+
+/* CONTENT STATS */
+.content-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--border-subtle); border-radius: 12px; overflow: hidden; margin: 48px 0; }
+.content-stat { background: var(--bg-card); padding: 24px; text-align: center; }
+.content-stat .cs-num { font-family: 'JetBrains Mono', monospace; font-size: 32px; font-weight: 600; color: var(--text-primary); line-height: 1; }
+.content-stat .cs-label { font-size: 12px; color: var(--text-muted); margin-top: 8px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* CTA */
+.cta-section { padding: 120px 0; text-align: center; position: relative; }
+.cta-section::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 800px; height: 800px; background: radial-gradient(circle, rgba(77,159,255,0.06) 0%, transparent 60%); pointer-events: none; }
+.cta-section .section-title { max-width: 700px; margin: 0 auto 24px; }
+.cta-section .section-desc { max-width: 560px; margin: 0 auto 48px; text-align: center; }
+.cta-btn { display: inline-flex; align-items: center; gap: 12px; padding: 18px 40px; background: var(--text-primary); color: var(--bg-primary); border: none; border-radius: 100px; font-size: 16px; font-weight: 600; cursor: pointer; text-decoration: none; transition: transform 0.3s ease, box-shadow 0.3s ease; font-family: 'DM Sans', sans-serif; }
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(232,232,240,0.15); }
+.cta-btn .arrow { transition: transform 0.3s ease; }
+.cta-btn:hover .arrow { transform: translateX(4px); }
+.cta-secondary { display: inline-block; margin-top: 20px; font-size: 14px; color: var(--text-muted); text-decoration: none; transition: color 0.3s ease; }
+.cta-secondary:hover { color: var(--text-secondary); }
+
+/* FOOTER */
+.footer { padding: 48px 0; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-text { font-size: 13px; color: var(--text-muted); }
+.footer-link { font-size: 13px; color: var(--text-secondary); text-decoration: none; transition: color 0.3s ease; }
+.footer-link:hover { color: var(--text-primary); }
+
+/* SCROLL ANIMATIONS */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .container { padding: 0 20px; }
+  .hero { padding: 120px 0 60px; }
+  .hero-meta { gap: 24px; }
+  .score-hero { gap: 32px; }
+  .findings-grid { grid-template-columns: 1fr; }
+  .projection-grid { grid-template-columns: 1fr; }
+  .content-stats { grid-template-columns: repeat(2, 1fr); }
+  .tracks-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .comparison-table { font-size: 12px; }
+  .comparison-table th, .comparison-table td { padding: 12px 16px; }
+  .gap-bar-label { width: 100px; font-size: 12px; }
+  .gap-bar-count { width: 100px; font-size: 11px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#" class="nav-brand">TheStacc <span>/ audit</span></a>
+  <ul class="nav-links">
+    <li><a href="#content-gap">Content Gap</a></li>
+    <li><a href="#scorecard">Scorecard</a></li>
+    <li><a href="#strengths">Strengths</a></li>
+    <li><a href="#opportunity">Opportunity</a></li>
+    <li><a href="#fixes">Quick Fixes</a></li>
+    <li><a href="#comparison">Comparison</a></li>
+    <li><a href="#proposal">Proposal</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      SEO Growth Audit
+    </div>
+    <h1>Blur India is missing<br><em>thousands</em> of organic<br>visitors every month</h1>
+    <p class="hero-subtitle">
+      Blur India has strong fundamentals &mdash; full analytics stack, product schema on every product page, and Cloudflare-powered performance. But with only 151 indexed pages versus competitors' 454&ndash;565, a missing homepage H1 tag, and blog content averaging just 700 words per post, there's a massive organic growth opportunity waiting.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="label">Prepared by</span>
+        <span class="value">TheStacc</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Date</span>
+        <span class="value">March 2026</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Pages Audited</span>
+        <span class="value">151 pages</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Overall Score</span>
+        <span class="value" style="color: var(--accent-orange)">49 / 100</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTENT GAP -->
+<section class="section" id="content-gap">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">01 / The Content Landscape</div>
+      <h2 class="section-title">Your competitors are indexing<br>3&ndash;4x more pages</h2>
+      <p class="section-desc">
+        Blur India has 151 total indexed pages &mdash; 36 products, 45 blog posts, 45 collections, and 25 static pages. Meanwhile SUGAR Cosmetics has 565 pages, Renee has 494, and Insight has 454. In the competitive Indian D2C beauty space, every indexed page is an organic traffic entry point.
+      </p>
+    </div>
+
+    <div class="gap-bars reveal">
+      <div class="gap-bar-item">
+        <div class="gap-bar-label highlight">Blur India</div>
+        <div class="gap-bar-track"><div class="gap-bar-fill red" data-width="27" style="width: 0;">151</div></div>
+        <div class="gap-bar-count">151 total pages</div>
+      </div>
+      <div class="gap-bar-item">
+        <div class="gap-bar-label">Insight Cosmetics</div>
+        <div class="gap-bar-track"><div class="gap-bar-fill cyan" data-width="80" style="width: 0;">454</div></div>
+        <div class="gap-bar-count">454 total pages</div>
+      </div>
+      <div class="gap-bar-item">
+        <div class="gap-bar-label">Renee Cosmetics</div>
+        <div class="gap-bar-track"><div class="gap-bar-fill blue" data-width="87" style="width: 0;">494</div></div>
+        <div class="gap-bar-count">494 total pages</div>
+      </div>
+      <div class="gap-bar-item">
+        <div class="gap-bar-label">SUGAR Cosmetics</div>
+        <div class="gap-bar-track"><div class="gap-bar-fill purple" data-width="100" style="width: 0;">565</div></div>
+        <div class="gap-bar-count">565 total pages</div>
+      </div>
+    </div>
+
+    <div class="content-stats reveal">
+      <div class="content-stat">
+        <div class="cs-num">36</div>
+        <div class="cs-label">Products</div>
+      </div>
+      <div class="content-stat">
+        <div class="cs-num">45</div>
+        <div class="cs-label">Blog Posts</div>
+      </div>
+      <div class="content-stat">
+        <div class="cs-num">45</div>
+        <div class="cs-label">Collections</div>
+      </div>
+      <div class="content-stat">
+        <div class="cs-num">25</div>
+        <div class="cs-label">Static Pages</div>
+      </div>
+    </div>
+
+    <div class="stat-callout reveal">
+      <div class="stat-num">3.7x</div>
+      <div class="stat-text">
+        <strong>SUGAR Cosmetics has 3.7x more indexed pages than Blur India.</strong> With 351 products to Blur India's 36, the product catalog gap alone represents hundreds of missed long-tail keyword opportunities. However, Blur India leads in blog content (45 posts vs SUGAR's 3) &mdash; the opportunity is to improve blog quality while expanding the product range and content library.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MASTER SCORECARD -->
+<section class="section" id="scorecard">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">02 / Scorecard Overview</div>
+      <h2 class="section-title">Current SEO health: 49 out of 100</h2>
+      <p class="section-desc">
+        We evaluated Blur India across 14 SEO dimensions. Security, analytics, and infrastructure scored well thanks to Shopify and Cloudflare. The main opportunities are on-page optimization (missing H1, oversized meta descriptions), content quality (thin blog posts), and image alt text on the homepage.
+      </p>
+    </div>
+
+    <div class="score-hero reveal">
+      <div class="score-ring-wrapper">
+        <svg class="score-ring" viewBox="0 0 220 220">
+          <circle class="score-ring-bg" cx="110" cy="110" r="100"/>
+          <circle class="score-ring-fill" cx="110" cy="110" r="100"/>
+        </svg>
+        <div class="score-number">
+          <span class="num">49</span>
+          <span class="out-of">out of 100</span>
+        </div>
+      </div>
+      <div class="score-summary">
+        <h3>Solid Infrastructure, On-Page SEO Needs Work</h3>
+        <p>
+          Blur India's Shopify + Cloudflare stack provides a strong technical floor &mdash; fast TTFB (50ms), automatic HTTPS, Product schema on every page. But the homepage is missing an H1 tag, meta descriptions are oversized (226 chars), blog content averages only 700 words with no content H2 subheadings, and homepage images are 72% missing alt text. These are all fixable.
+        </p>
+        <div class="verdict-pills">
+          <span class="verdict-pill good">Analytics: GA4 + GTM + FB</span>
+          <span class="verdict-pill good">Security: All Headers</span>
+          <span class="verdict-pill critical">Homepage: No H1</span>
+          <span class="verdict-pill warning">Blog: Thin Content</span>
+          <span class="verdict-pill warning">Alt Text: 28% Homepage</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scorecard-grid reveal">
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Title Tags</span>
+          <span class="item-score poor">40</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill poor" data-width="40"></div></div>
+        <div class="item-detail">Homepage title is 69 chars (slightly over 60 limit). Product page titles range 71&ndash;108 chars &mdash; most will be truncated in SERPs. Blog post titles are also being clipped mid-word by the CMS. Only ~30% of titles are within the optimal 50&ndash;60 char range.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Meta Descriptions</span>
+          <span class="item-score critical">30</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill critical" data-width="30"></div></div>
+        <div class="item-detail">Homepage meta description is 226 chars (max 160). Product pages range 148&ndash;320 chars. One blog post has a 320-char meta description. Google will truncate all of these, losing the CTA copy. Most pages need meta descriptions rewritten to fit within 150&ndash;160 chars.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Schema Markup</span>
+          <span class="item-score fair">55</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill fair" data-width="55"></div></div>
+        <div class="item-detail">Product schema present on all product pages (Shopify default) with name, description, offers. Organization + WebSite on homepage. Article schema on blog posts with author and datePublished. Missing: BreadcrumbList, FAQ, HowTo, Review aggregate on homepage.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Analytics Tracking</span>
+          <span class="item-score good">90</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="90"></div></div>
+        <div class="item-detail">Full analytics stack detected: GA4 (inline), Google Tag Manager, and Facebook Pixel. All three major platforms for conversion tracking and retargeting are in place. Most D2C brands at this stage lack one or more of these.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Image Alt Text</span>
+          <span class="item-score fair">55</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill fair" data-width="55"></div></div>
+        <div class="item-detail">Homepage: only 20 of 71 images have alt text (28%). Product pages: 98&ndash;99% coverage (excellent). Blog posts: 100% coverage but only 2 images per post. The homepage's missing alt text is the most critical gap since it's the highest-traffic page.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Heading Structure</span>
+          <span class="item-score critical">30</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill critical" data-width="30"></div></div>
+        <div class="item-detail">Homepage is missing an H1 tag entirely &mdash; a critical on-page SEO gap. Product pages have proper H1 tags (good). Blog posts have H1 tags but zero content H2 subheadings; all H2s are boilerplate footer elements. Heading hierarchy is broken across the blog.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Mobile Performance</span>
+          <span class="item-score poor">45</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill poor" data-width="45"></div></div>
+        <div class="item-detail">TTFB is excellent at ~50ms (Cloudflare CDN). But product pages are 2.4MB &mdash; heavy for mobile. Images are primarily JPG/PNG with limited WebP adoption (29 WebP vs 614 JPG/PNG). Lazy loading is implemented on 63/71 homepage images (good).</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Desktop Performance</span>
+          <span class="item-score fair">55</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill fair" data-width="55"></div></div>
+        <div class="item-detail">Server response is fast: TTFB 50ms, homepage 912KB total. But product pages are 2.4MB due to variant images. Cloudflare compression enabled (level 5). Preconnect and preload hints present (2+4). No AVIF format usage detected.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Content Depth</span>
+          <span class="item-score poor">35</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill poor" data-width="35"></div></div>
+        <div class="item-detail">45 blog posts (decent volume for niche &mdash; more than any competitor). But content is thin: 631&ndash;805 words per post versus the 1,200+ competitive threshold. Most posts were published in 2022 and haven't been updated. No content subheadings (H2s) in article bodies.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Internal Linking</span>
+          <span class="item-score poor">40</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill poor" data-width="40"></div></div>
+        <div class="item-detail">Homepage has 89 internal links (solid). Blog posts have 49&ndash;55 links each, but nearly all are navigation and footer links &mdash; very few contextual, in-content links between blog posts or to product pages. No topic clusters or hub-spoke linking architecture.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">E-E-A-T / Social Proof</span>
+          <span class="item-score poor">35</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill poor" data-width="35"></div></div>
+        <div class="item-detail">Multiple review pages exist (blur-india-reviews 1&ndash;4). Clean ingredients page present. Author names are in Article schema but not visibly displayed on blog posts &mdash; no bylines, bios, or credentials shown. About-us page exists but lacks founder credentials and brand story depth.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Core Web Vitals</span>
+          <span class="item-score poor">45</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill poor" data-width="45"></div></div>
+        <div class="item-detail">TTFB: ~50ms (excellent). But product page download size of 2.4MB will negatively impact LCP on mobile. 614 JPG/PNG image references vs only 29 WebP means large image payloads. No AVIF. Viewport meta tag present. Lazy loading implemented.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Security &amp; Basics</span>
+          <span class="item-score good">100</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="100"></div></div>
+        <div class="item-detail">All fundamentals present: HTTPS with redirect, HSTS (max-age 7.8M), robots.txt with sitemap reference, XML sitemap (4 sub-sitemaps), canonical URLs on all pages. Security headers: X-Frame-Options DENY, CSP, X-XSS-Protection, X-Content-Type-Options.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">AI / AEO Readiness</span>
+          <span class="item-score fair">55</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill fair" data-width="55"></div></div>
+        <div class="item-detail">No AI crawlers blocked in robots.txt (GPTBot, Claude-Web, PerplexityBot all have access by default). Product and Organization schema present. Blog posts lack FAQ schema and comprehensive how-to content that AI engines prefer to cite. No llms.txt file.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- STRENGTHS -->
+<section class="section" id="strengths">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">03 / Your Strengths</div>
+      <h2 class="section-title">Blur India has built a strong<br>D2C foundation to grow on</h2>
+      <p class="section-desc">
+        Many D2C beauty brands at this stage have messy tech stacks, no analytics, or broken schema. Blur India has several genuine advantages that most competitors lack.
+      </p>
+    </div>
+
+    <div class="findings-grid reveal">
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>Full Analytics and Retargeting Stack</h3>
+        <p>GA4, Google Tag Manager, and Facebook Pixel are all properly implemented. This means Blur India can measure organic traffic, set up retargeting audiences, and track conversions across Google and Meta ad platforms. Competitors like Insight Cosmetics lack Microsoft Clarity; Renee Cosmetics relies solely on GTM without inline GA4. Blur India's tracking maturity is above average for the segment.</p>
+      </div>
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>Blog Content Volume Leads the Category</h3>
+        <p>With 45 blog posts, Blur India publishes more than any direct competitor: SUGAR Cosmetics has only 3 actual blog articles, Renee has 1, and Insight has 21. This is a genuine competitive moat in organic search &mdash; blog content drives long-tail keyword coverage. The opportunity is to level up quality (word count, structure, internal links) to unlock the full potential of this content library.</p>
+      </div>
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>Product Schema on Every Product Page</h3>
+        <p>All 36 product pages have proper Product + Organization JSON-LD schema with name, description, and offers data. This enables rich snippets in Google search results showing price, availability, and product details. Product pages also have excellent image alt text coverage at 98&ndash;99%, far above the industry average.</p>
+      </div>
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>Enterprise-Grade Security and Performance</h3>
+        <p>Cloudflare CDN delivers sub-50ms TTFB. All 5 critical security headers are present: HSTS, X-Frame-Options DENY, CSP with upgrade-insecure-requests, X-XSS-Protection, and X-Content-Type-Options nosniff. HTTP-to-HTTPS redirect is properly configured. This is production-grade infrastructure that many larger brands still lack.</p>
+      </div>
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>AI Crawler Access is Fully Open</h3>
+        <p>Unlike many competitors that block AI crawlers, Blur India's robots.txt allows access to GPTBot, Claude-Web, PerplexityBot, and all other AI engines. This means Blur India's product and content data can be surfaced in AI-powered search results (Google AI Overviews, ChatGPT, Perplexity). Combined with existing Product schema, this positions Blur India well for the AI search era.</p>
+      </div>
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>Strong Brand Voice and Product Naming</h3>
+        <p>Product names like "Call Me Daddy," "Darker Than My Ex's Soul," and "It's Giving Honey" are highly memorable and shareable. Blog titles use conversational, Gen-Z-friendly language. The "Clean Ingredients" page and cruelty-free messaging throughout demonstrate trust-building intent. This authentic brand voice is a content marketing asset that competitors' generic naming can't match.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- THE CONTENT OPPORTUNITY -->
+<section class="section" id="opportunity">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">04 / The Content Opportunity</div>
+      <h2 class="section-title">Unlock organic growth by<br>leveling up your content</h2>
+      <p class="section-desc">
+        Blur India already leads competitors in blog volume. The next step is transforming those 45 thin posts into comprehensive, SEO-optimized articles while expanding into new content types that capture search intent at every stage of the buyer journey.
+      </p>
+    </div>
+
+    <div class="opportunity-cards reveal">
+      <div class="opp-card">
+        <div class="opp-number">01</div>
+        <span class="opp-tag">Blog Quality</span>
+        <h3>Upgrade existing 45 posts from 700 to 1,500+ words</h3>
+        <p>Current blog posts average 631&ndash;805 words with no content H2 subheadings. Expanding top-performing posts to 1,500+ words with structured subheadings, product cross-links, and FAQ sections would dramatically improve rankings for existing keywords. Focus first on the 10 posts that already get organic impressions.</p>
+      </div>
+      <div class="opp-card">
+        <div class="opp-number">02</div>
+        <span class="opp-tag">New Content</span>
+        <h3>Launch beauty guides, ingredient deep-dives, and shade finders</h3>
+        <p>No competitor in this segment publishes comprehensive beauty guides. Topics like "best nude lipstick for Indian skin tones," "how to choose lip oil vs lip gloss," and "solid perfume buyer's guide" have high search volume and zero competition from SUGAR, Renee, or Insight. This is unclaimed territory.</p>
+      </div>
+      <div class="opp-card">
+        <div class="opp-number">03</div>
+        <span class="opp-tag">Product Content</span>
+        <h3>Expand product descriptions with long-form ingredient stories</h3>
+        <p>Product pages have schema and alt text but the descriptions are short and marketing-focused. Adding ingredient breakdown sections, application guides, and before/after content to each product page would improve keyword coverage and conversion rates. SUGAR does this with 351 products; Blur India's 36 deep products can compete on quality.</p>
+      </div>
+      <div class="opp-card">
+        <div class="opp-number">04</div>
+        <span class="opp-tag">Topical Authority</span>
+        <h3>Build "lip care" and "gourmand fragrance" content clusters</h3>
+        <p>Blur India's product range naturally supports two strong topical clusters: lip products (lipstick, gloss, oil, liner, balm) and gourmand/dessert-inspired fragrances (solid perfume, EDP, discovery sets). Creating 20&ndash;30 articles per cluster with internal cross-linking would establish Blur India as the topical authority in these niches.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TECHNICAL QUICK FIXES -->
+<section class="section" id="fixes">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">05 / Technical Quick Fixes</div>
+      <h2 class="section-title">One-time fixes your dev team<br>can handle in 1&ndash;2 weeks</h2>
+      <p class="section-desc">
+        These are straightforward technical items that will immediately improve SEO signals. Most are Shopify theme edits or content updates &mdash; no migration or major development needed.
+      </p>
+    </div>
+
+    <div class="checklist reveal">
+      <div class="checklist-item">
+        <div class="checklist-icon fail">!</div>
+        <div><strong>Add an H1 tag to the homepage.</strong> The homepage currently has zero H1 tags &mdash; the most critical on-page SEO signal. Add a descriptive H1 like "India's Favorite Vegan Makeup &amp; Perfume Brand" in the Shopify theme's homepage section. This alone can improve homepage ranking signals.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon fail">!</div>
+        <div><strong>Rewrite the homepage meta description to under 160 characters.</strong> Currently 226 characters &mdash; Google truncates it. Rewrite to something like: "Shop Blur India's vegan, cruelty-free lipsticks, lip glosses, perfumes &amp; makeup kits. Free shipping. Loved by 50K+ customers." (130 chars)</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon fail">!</div>
+        <div><strong>Fix title tags to stay within 50&ndash;60 characters.</strong> Product page titles range 71&ndash;108 chars and blog post titles are being clipped mid-word. Shorten by removing "Review in India," "Buy Online," and other filler. Example: "Call Me Daddy | Matte Liquid Lipstick | Blur India" (50 chars).</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon fail">!</div>
+        <div><strong>Add alt text to the 51 homepage images missing it.</strong> Only 20 of 71 homepage images have alt text (28%). Priority: hero banners, collection images, and product feature images. Use descriptive text like "Blur India milkshake inspired perfume collection" not generic "banner."</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon warn">!</div>
+        <div><strong>Add content H2 subheadings to all blog posts.</strong> Currently, zero blog posts have content H2 tags &mdash; all H2s are boilerplate footer elements ("CONTACT US-", "Quick Links:"). Add 3&ndash;5 descriptive H2s per post to establish heading hierarchy and improve content scannability for both users and search engines.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon warn">!</div>
+        <div><strong>Trim product page meta descriptions to under 160 chars.</strong> Some product meta descriptions are 320 chars (solid perfume, lip oil). Shopify's default auto-generates these from the product description. Override with manually crafted 150-char metas that include the product name, key benefit, and a CTA.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon warn">!</div>
+        <div><strong>Convert hero/banner images to WebP format.</strong> 614 JPG/PNG references vs only 29 WebP. Shopify CDN supports automatic WebP conversion via URL parameters. Ensure the theme uses responsive image srcsets with WebP to reduce the 2.4MB product page sizes by 40&ndash;60%.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon pass">&#10003;</div>
+        <div><strong>HTTPS with redirect is properly configured.</strong> HTTP requests redirect to HTTPS. HSTS header with max-age of 7.8M seconds. All security headers present. No action needed.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon pass">&#10003;</div>
+        <div><strong>XML Sitemap is properly structured.</strong> Four sub-sitemaps (products, pages, collections, blogs) referenced from the main sitemap.xml. All pages are indexable. Sitemap is referenced in robots.txt. No action needed.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon pass">&#10003;</div>
+        <div><strong>Canonical URLs are correct across all pages.</strong> Self-referencing canonical tags present on homepage, product pages, blog posts, and collection pages. No duplicate content issues detected. No action needed.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COMPETITIVE COMPARISON -->
+<section class="section" id="comparison">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">06 / Competitive Comparison</div>
+      <h2 class="section-title">How Blur India compares to<br>the D2C beauty competition</h2>
+      <p class="section-desc">
+        A head-to-head comparison across key SEO dimensions. All data was collected via automated crawl of each competitor's live site in March 2026.
+      </p>
+    </div>
+
+    <div class="reveal" style="overflow-x: auto;">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>Blur India</th>
+            <th>SUGAR Cosmetics</th>
+            <th>Renee Cosmetics</th>
+            <th>Insight Cosmetics</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight-row">
+            <td>Platform</td>
+            <td>Shopify</td>
+            <td>Shopify</td>
+            <td>Shopify</td>
+            <td>Shopify</td>
+          </tr>
+          <tr>
+            <td>Total Pages</td>
+            <td><span class="status-icon red"></span>151</td>
+            <td><span class="status-icon green"></span>565</td>
+            <td><span class="status-icon green"></span>494</td>
+            <td><span class="status-icon green"></span>454</td>
+          </tr>
+          <tr>
+            <td>Products</td>
+            <td><span class="status-icon red"></span>36</td>
+            <td><span class="status-icon green"></span>351</td>
+            <td><span class="status-icon green"></span>279</td>
+            <td><span class="status-icon green"></span>247</td>
+          </tr>
+          <tr>
+            <td>Blog Posts</td>
+            <td><span class="status-icon green"></span>45</td>
+            <td><span class="status-icon red"></span>~3</td>
+            <td><span class="status-icon red"></span>1</td>
+            <td><span class="status-icon yellow"></span>~21</td>
+          </tr>
+          <tr>
+            <td>Homepage H1</td>
+            <td><span class="status-icon red"></span>Missing</td>
+            <td><span class="status-icon green"></span>Present</td>
+            <td><span class="status-icon red"></span>Empty</td>
+            <td><span class="status-icon red"></span>Empty (22x)</td>
+          </tr>
+          <tr>
+            <td>Title Length</td>
+            <td><span class="status-icon yellow"></span>69&ndash;108c</td>
+            <td><span class="status-icon green"></span>57c</td>
+            <td><span class="status-icon green"></span>36c</td>
+            <td><span class="status-icon yellow"></span>74c</td>
+          </tr>
+          <tr>
+            <td>Meta Desc Length</td>
+            <td><span class="status-icon red"></span>226c</td>
+            <td><span class="status-icon yellow"></span>166c</td>
+            <td><span class="status-icon green"></span>149c</td>
+            <td><span class="status-icon green"></span>157c</td>
+          </tr>
+          <tr>
+            <td>Homepage Schema</td>
+            <td><span class="status-icon yellow"></span>Org + WebSite</td>
+            <td><span class="status-icon green"></span>6 types</td>
+            <td><span class="status-icon yellow"></span>Org + WebSite</td>
+            <td><span class="status-icon red"></span>None</td>
+          </tr>
+          <tr>
+            <td>Product Schema</td>
+            <td><span class="status-icon green"></span>Yes</td>
+            <td><span class="status-icon green"></span>Yes</td>
+            <td><span class="status-icon green"></span>Yes</td>
+            <td><span class="status-icon green"></span>Yes</td>
+          </tr>
+          <tr>
+            <td>Alt Text Coverage</td>
+            <td><span class="status-icon red"></span>28% (homepage)</td>
+            <td><span class="status-icon green"></span>88%</td>
+            <td><span class="status-icon yellow"></span>61%</td>
+            <td><span class="status-icon red"></span>45%</td>
+          </tr>
+          <tr>
+            <td>Analytics Stack</td>
+            <td><span class="status-icon green"></span>GA4 + GTM + FB</td>
+            <td><span class="status-icon green"></span>GA4 + GTM + FB + Clarity</td>
+            <td><span class="status-icon yellow"></span>GTM + FB</td>
+            <td><span class="status-icon green"></span>GA4 + GTM + FB + Clarity</td>
+          </tr>
+          <tr>
+            <td>AI Crawler Access</td>
+            <td><span class="status-icon green"></span>Open</td>
+            <td><span class="status-icon green"></span>Open + ChatGPT-User allowed</td>
+            <td><span class="status-icon green"></span>Open</td>
+            <td><span class="status-icon green"></span>Open</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROPOSAL -->
+<section class="section" id="proposal">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">07 / The Proposal</div>
+      <h2 class="section-title">Two parallel tracks to<br>unlock organic growth</h2>
+      <p class="section-desc">
+        Track A is ongoing content production that starts driving organic traffic within weeks. Track B is one-time technical fixes that your dev team handles. Both can run simultaneously.
+      </p>
+    </div>
+
+    <div class="tracks-grid reveal">
+      <div class="track-card track-content">
+        <span class="track-badge content">Track A &mdash; Ongoing</span>
+        <h3>Content Scaling with TheStacc</h3>
+        <div class="track-subtitle">Begin immediately. First articles live in 1&ndash;2 weeks.</div>
+        <div class="track-timeline">
+          <div class="track-step">
+            <div class="step-week">Week 1-2</div>
+            <div class="step-desc">Keyword research for Indian beauty, lip care, gourmand fragrance, and vegan makeup keywords. Map 150+ target keywords across buyer intent stages. Identify the 10 highest-impact existing posts for refresh.</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Week 3-4</div>
+            <div class="step-desc">Refresh top 10 existing blog posts: expand from 700 to 1,500+ words, add H2 subheadings, insert product cross-links, add FAQ sections. Publish 10 new articles targeting "best [product] for Indian skin" keywords.</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Month 2-3</div>
+            <div class="step-desc">Launch ingredient deep-dives, shade-finder guides, and beauty routine articles. Build "lip care" and "gourmand fragrance" topic clusters. Publish 30&ndash;40 new articles. Create seasonal content (monsoon skincare, wedding makeup).</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Ongoing</div>
+            <div class="step-desc">Monthly cadence of 15&ndash;20 articles. Monitor GSC performance. Refresh position 11&ndash;20 keywords. Target 150+ total blog posts by month 6, each 1,500+ words with proper H2 structure and internal links.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="track-card track-tech">
+        <span class="track-badge tech">Track B &mdash; One-Time</span>
+        <h3>Technical Optimization</h3>
+        <div class="track-subtitle">1&ndash;2 weeks of Shopify theme edits. Done once.</div>
+        <div class="track-timeline">
+          <div class="track-step">
+            <div class="step-week">Day 1</div>
+            <div class="step-desc">Add H1 tag to the homepage in the Shopify theme. Rewrite homepage meta description to under 160 characters. These two changes alone address the two highest-impact gaps in the audit.</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Day 2-3</div>
+            <div class="step-desc">Audit and rewrite all product page title tags (50&ndash;60 chars) and meta descriptions (150&ndash;160 chars). Override Shopify's auto-generated descriptions with manually crafted SEO copy for each of the 36 products.</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Day 4-5</div>
+            <div class="step-desc">Add descriptive alt text to 51 homepage images missing it. Enable WebP image format across the theme. Add BreadcrumbList schema to collection and product pages. Add visible author bylines to blog posts.</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Verify</div>
+            <div class="step-desc">Run Google Rich Results Test on key pages. Check all title tags and meta descriptions in SERP preview tool. Verify image sizes dropped with WebP. Re-run Lighthouse mobile audit. Monitor GSC for crawl errors post-changes.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTED IMPACT -->
+<section class="section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">08 / Projected Impact</div>
+      <h2 class="section-title">Where Blur India lands<br>in 6 months</h2>
+      <p class="section-desc">
+        Projections based on Indian beauty keyword volumes, current content foundation, and the compound effect of fixing technical SEO while scaling quality content production.
+      </p>
+    </div>
+
+    <div class="reveal">
+      <div class="projection-grid">
+        <div class="projection-card">
+          <div class="proj-label">Indexed Blog Posts</div>
+          <div class="proj-current">45</div>
+          <div class="proj-target">150+</div>
+          <div class="proj-note">Existing 45 posts refreshed to 1,500+ words + 100 new articles targeting beauty keywords</div>
+        </div>
+        <div class="projection-card">
+          <div class="proj-label">Monthly Organic Sessions</div>
+          <div class="proj-current">Current</div>
+          <div class="proj-target">25,000+</div>
+          <div class="proj-note">Based on Indian beauty, lip care, and vegan makeup keyword volumes with medium competition</div>
+        </div>
+        <div class="projection-card">
+          <div class="proj-label">Keywords Ranking (Top 20)</div>
+          <div class="proj-current">~100</div>
+          <div class="proj-target">800+</div>
+          <div class="proj-note">Content clusters, refreshed posts, shade guides, and ingredient articles drive long-tail coverage</div>
+        </div>
+        <div class="projection-card">
+          <div class="proj-label">SEO Audit Score</div>
+          <div class="proj-current">49</div>
+          <div class="proj-target">75+</div>
+          <div class="proj-note">After H1 fix, meta description rewrites, alt text, WebP conversion, and content quality scaling</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label" style="text-align: center;">Ready to unlock your organic growth?</div>
+      <h2 class="section-title">Start publishing content<br>this week</h2>
+      <p class="section-desc">
+        TheStacc runs the entire content pipeline: keyword research, competitor gap analysis, article generation, and performance tracking. Your first batch of SEO-optimized beauty content can be live within 2 weeks.
+      </p>
+      <a href="https://www.thestacc.com" target="_blank" class="cta-btn">
+        Start Your Content Engine
+        <span class="arrow">&rarr;</span>
+      </a>
+      <br>
+      <a href="mailto:hello@thestacc.com" class="cta-secondary">Or email us at hello@thestacc.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="container">
+  <footer class="footer">
+    <span class="footer-text">Prepared by TheStacc / March 2026 / Confidential</span>
+    <a href="https://www.thestacc.com" class="footer-link" target="_blank">thestacc.com</a>
+  </footer>
+</div>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Animate score bars
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const bars = entry.target.querySelectorAll('.score-bar-fill');
+      bars.forEach(bar => {
+        const width = bar.getAttribute('data-width');
+        setTimeout(() => { bar.style.width = width + '%'; }, 300);
+      });
+      barObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('.scorecard-grid').forEach(el => barObserver.observe(el));
+
+// Animate gap bars
+const gapObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const bars = entry.target.querySelectorAll('.gap-bar-fill');
+      bars.forEach((bar, i) => {
+        const width = bar.getAttribute('data-width');
+        setTimeout(() => { bar.style.width = width + '%'; }, 200 + i * 150);
+      });
+      gapObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('.gap-bars').forEach(el => gapObserver.observe(el));
+
+// Animate score ring
+const ringObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const fill = entry.target.querySelector('.score-ring-fill');
+      if (fill) setTimeout(() => { fill.classList.add('animate'); }, 500);
+      ringObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.score-ring-wrapper').forEach(el => ringObserver.observe(el));
+
+// Nav scroll effect
+const nav = document.querySelector('.nav');
+window.addEventListener('scroll', () => {
+  nav.style.borderBottomColor = window.scrollY > 100 ? 'rgba(42,42,58,0.5)' : 'rgba(30,30,46,1)';
+}, { passive: true });
+</script>
+
+</body>
+</html>

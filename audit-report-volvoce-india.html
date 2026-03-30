@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Audit Report: Volvo CE India | TheStacc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #12121a;
+  --bg-card: #16161f;
+  --bg-elevated: #1c1c28;
+  --border: #2a2a3a;
+  --border-subtle: #1e1e2e;
+  --text-primary: #e8e8f0;
+  --text-secondary: #9494a8;
+  --text-muted: #6a6a80;
+  --accent-red: #ff4d4d;
+  --accent-orange: #ff8c42;
+  --accent-yellow: #ffd84d;
+  --accent-green: #4dff91;
+  --accent-blue: #4d9fff;
+  --accent-cyan: #4dfff0;
+  --accent-purple: #a78bfa;
+  --score-critical: #ff4d4d;
+  --score-poor: #ff8c42;
+  --score-fair: #ffd84d;
+  --score-good: #4dff91;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+/* NAV */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 16px 32px; display: flex; justify-content: space-between; align-items: center;
+  backdrop-filter: blur(20px); background: rgba(10,10,15,0.8);
+  border-bottom: 1px solid var(--border-subtle); transition: opacity 0.3s ease;
+}
+.nav-brand { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; color: var(--text-primary); text-decoration: none; letter-spacing: -0.02em; }
+.nav-brand span { color: var(--text-muted); font-weight: 400; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.3s ease; letter-spacing: 0.02em; }
+.nav-links a:hover { color: var(--text-primary); }
+
+/* HERO */
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; position: relative; padding: 80px 0; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(255,140,66,0.06) 0%, transparent 70%); pointer-events: none; }
+.hero::after { content: ''; position: absolute; bottom: -100px; left: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(255,140,66,0.04) 0%, transparent 70%); pointer-events: none; }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 100px; font-size: 13px; color: var(--text-secondary); letter-spacing: 0.05em; text-transform: uppercase; font-weight: 500; margin-bottom: 40px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.2s; }
+.hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-orange); animation: pulse-dot 2s ease infinite; }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.hero h1 { font-family: 'Instrument Serif', serif; font-size: clamp(48px, 7vw, 96px); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 32px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.4s; }
+.hero h1 em { font-style: italic; color: var(--accent-orange); }
+.hero-subtitle { font-size: 20px; color: var(--text-secondary); max-width: 640px; line-height: 1.7; margin-bottom: 48px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.6s; }
+.hero-meta { display: flex; gap: 48px; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.8s ease forwards 0.8s; }
+.hero-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.hero-meta-item .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 600; }
+.hero-meta-item .value { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--text-secondary); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+/* SECTIONS */
+.section { padding: 100px 0; position: relative; }
+.section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-muted); font-weight: 600; margin-bottom: 12px; font-family: 'JetBrains Mono', monospace; }
+.section-title { font-family: 'Instrument Serif', serif; font-size: clamp(32px, 4vw, 52px); font-weight: 400; line-height: 1.15; margin-bottom: 20px; letter-spacing: -0.01em; }
+.section-desc { font-size: 17px; color: var(--text-secondary); max-width: 640px; line-height: 1.7; margin-bottom: 56px; }
+.divider { height: 1px; background: var(--border-subtle); margin: 0; }
+
+/* SCORE RING */
+.score-hero { display: flex; align-items: center; gap: 64px; margin-bottom: 64px; flex-wrap: wrap; }
+.score-ring-wrapper { position: relative; flex-shrink: 0; }
+.score-ring { width: 220px; height: 220px; transform: rotate(-90deg); }
+.score-ring-bg { fill: none; stroke: var(--border); stroke-width: 8; }
+.score-ring-fill { fill: none; stroke: var(--score-poor); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 628; stroke-dashoffset: 628; transition: stroke-dashoffset 2s cubic-bezier(0.4, 0, 0.2, 1); }
+.score-ring-fill.animate { stroke-dashoffset: 327; }
+.score-number { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.score-number .num { font-family: 'JetBrains Mono', monospace; font-size: 56px; font-weight: 600; color: var(--score-poor); line-height: 1; }
+.score-number .out-of { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+.score-summary { flex: 1; min-width: 300px; }
+.score-summary h3 { font-family: 'Instrument Serif', serif; font-size: 28px; font-weight: 400; margin-bottom: 16px; color: var(--score-poor); }
+.score-summary p { color: var(--text-secondary); font-size: 16px; line-height: 1.7; margin-bottom: 24px; }
+
+/* VERDICT PILLS */
+.verdict-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.verdict-pill { padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; }
+.verdict-pill.good { background: rgba(77,255,145,0.12); color: var(--accent-green); border: 1px solid rgba(77,255,145,0.2); }
+.verdict-pill.warning { background: rgba(255,140,66,0.12); color: var(--accent-orange); border: 1px solid rgba(255,140,66,0.2); }
+.verdict-pill.critical { background: rgba(255,77,77,0.12); color: var(--accent-red); border: 1px solid rgba(255,77,77,0.2); }
+.verdict-pill.fair { background: rgba(255,216,77,0.12); color: var(--accent-yellow); border: 1px solid rgba(255,216,77,0.2); }
+
+/* SCORECARD GRID */
+.scorecard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px; background: var(--border-subtle); border-radius: 16px; overflow: hidden; }
+.scorecard-item { background: var(--bg-card); padding: 28px; display: flex; flex-direction: column; gap: 16px; transition: background 0.3s ease; }
+.scorecard-item:hover { background: var(--bg-elevated); }
+.scorecard-item .item-header { display: flex; justify-content: space-between; align-items: flex-start; }
+.scorecard-item .item-name { font-size: 14px; font-weight: 500; color: var(--text-secondary); }
+.scorecard-item .item-score { font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 600; }
+.scorecard-item .item-score.critical { color: var(--score-critical); }
+.scorecard-item .item-score.poor { color: var(--score-poor); }
+.scorecard-item .item-score.fair { color: var(--score-fair); }
+.scorecard-item .item-score.good { color: var(--score-good); }
+.score-bar { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.score-bar-fill { height: 100%; border-radius: 2px; transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1); width: 0; }
+.score-bar-fill.critical { background: var(--score-critical); }
+.score-bar-fill.poor { background: var(--score-poor); }
+.score-bar-fill.fair { background: var(--score-fair); }
+.score-bar-fill.good { background: var(--score-good); }
+.scorecard-item .item-detail { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+/* CONTENT GAP BARS */
+.gap-bars { display: flex; flex-direction: column; gap: 20px; margin-top: 40px; }
+.gap-bar-item { display: flex; align-items: center; gap: 20px; }
+.gap-bar-label { flex-shrink: 0; width: 180px; font-size: 14px; font-weight: 500; color: var(--text-secondary); text-align: right; }
+.gap-bar-label.highlight { color: var(--accent-orange); }
+.gap-bar-track { flex: 1; height: 40px; background: var(--bg-card); border-radius: 8px; overflow: hidden; position: relative; }
+.gap-bar-fill { height: 100%; border-radius: 8px; display: flex; align-items: center; justify-content: flex-end; padding-right: 16px; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; color: var(--bg-primary); transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1); }
+.gap-bar-fill.orange { background: rgba(255,140,66,0.7); }
+.gap-bar-fill.red { background: rgba(255,77,77,0.7); }
+.gap-bar-fill.green { background: rgba(77,255,145,0.5); }
+.gap-bar-fill.blue { background: rgba(77,159,255,0.5); }
+.gap-bar-fill.cyan { background: rgba(77,255,240,0.4); }
+.gap-bar-fill.purple { background: rgba(167,139,250,0.5); }
+.gap-bar-count { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--text-muted); flex-shrink: 0; width: 180px; }
+
+/* STAT CALLOUT */
+.stat-callout { display: flex; align-items: center; gap: 24px; padding: 24px 32px; background: var(--bg-card); border-left: 3px solid var(--accent-red); border-radius: 0 12px 12px 0; margin: 32px 0; }
+.stat-callout .stat-num { font-family: 'JetBrains Mono', monospace; font-size: 36px; font-weight: 700; color: var(--accent-red); white-space: nowrap; }
+.stat-callout .stat-text { font-size: 15px; color: var(--text-secondary); line-height: 1.5; }
+
+/* FINDINGS GRID (Strengths) */
+.findings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
+.finding-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 32px; position: relative; overflow: hidden; transition: border-color 0.3s ease, transform 0.3s ease; }
+.finding-card:hover { border-color: var(--border); transform: translateY(-2px); }
+.finding-severity { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 16px; font-family: 'JetBrains Mono', monospace; }
+.finding-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 12px; line-height: 1.3; }
+.finding-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+/* OPPORTUNITY CARDS */
+.opportunity-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+.opp-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 32px; transition: border-color 0.3s ease; }
+.opp-card:hover { border-color: var(--accent-cyan); }
+.opp-number { font-family: 'JetBrains Mono', monospace; font-size: 48px; font-weight: 600; color: var(--border); line-height: 1; margin-bottom: 16px; }
+.opp-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+.opp-card .opp-tag { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 16px; background: rgba(77,255,240,0.08); color: var(--accent-cyan); border: 1px solid rgba(77,255,240,0.15); }
+.opp-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+/* CHECKLIST */
+.checklist { display: flex; flex-direction: column; gap: 8px; margin-top: 32px; }
+.checklist-item { display: flex; align-items: flex-start; gap: 14px; padding: 16px 20px; background: var(--bg-card); border-radius: 10px; font-size: 14px; color: var(--text-secondary); line-height: 1.5; border: 1px solid var(--border-subtle); }
+.checklist-icon { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 13px; font-weight: 700; }
+.checklist-icon.fail { background: rgba(255,77,77,0.15); color: var(--accent-red); }
+.checklist-icon.pass { background: rgba(77,255,145,0.15); color: var(--accent-green); }
+.checklist-icon.warn { background: rgba(255,216,77,0.15); color: var(--accent-yellow); }
+
+/* COMPARISON TABLE */
+.comparison-table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--bg-card); border-radius: 16px; overflow: hidden; border: 1px solid var(--border-subtle); }
+.comparison-table th { padding: 16px 24px; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 600; background: var(--bg-elevated); border-bottom: 1px solid var(--border-subtle); font-family: 'JetBrains Mono', monospace; }
+.comparison-table td { padding: 16px 24px; font-size: 14px; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); }
+.comparison-table tr:last-child td { border-bottom: none; }
+.comparison-table tr:hover td { background: rgba(255,255,255,0.02); }
+.comparison-table .highlight-row td { background: rgba(77,255,145,0.04); }
+.status-icon { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; }
+.status-icon.red { background: var(--accent-red); }
+.status-icon.yellow { background: var(--accent-yellow); }
+.status-icon.green { background: var(--accent-green); }
+
+/* TRACKS */
+.tracks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.track-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 40px; position: relative; overflow: hidden; }
+.track-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.track-card.track-content::before { background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue)); }
+.track-card.track-tech::before { background: linear-gradient(90deg, var(--accent-yellow), var(--accent-orange)); }
+.track-badge { display: inline-block; padding: 4px 12px; border-radius: 100px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 20px; font-family: 'JetBrains Mono', monospace; }
+.track-badge.content { background: rgba(77,255,240,0.1); color: var(--accent-cyan); border: 1px solid rgba(77,255,240,0.2); }
+.track-badge.tech { background: rgba(255,216,77,0.1); color: var(--accent-yellow); border: 1px solid rgba(255,216,77,0.2); }
+.track-card h3 { font-size: 22px; font-weight: 600; margin-bottom: 8px; }
+.track-card .track-subtitle { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+.track-timeline { display: flex; flex-direction: column; gap: 16px; }
+.track-step { display: flex; gap: 14px; align-items: flex-start; }
+.track-step .step-week { flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: var(--text-muted); width: 80px; padding-top: 2px; }
+.track-step .step-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+
+/* PROJECTION GRID */
+.projection-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border-subtle); border-radius: 16px; overflow: hidden; }
+.projection-card { background: var(--bg-card); padding: 40px; }
+.projection-card .proj-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; font-family: 'JetBrains Mono', monospace; }
+.projection-card .proj-current { font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 600; color: var(--text-muted); text-decoration: line-through; margin-bottom: 4px; }
+.projection-card .proj-target { font-family: 'JetBrains Mono', monospace; font-size: 36px; font-weight: 700; color: var(--accent-green); }
+.projection-card .proj-note { font-size: 13px; color: var(--text-muted); margin-top: 8px; }
+
+/* CONTENT STATS */
+.content-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--border-subtle); border-radius: 12px; overflow: hidden; margin: 48px 0; }
+.content-stat { background: var(--bg-card); padding: 24px; text-align: center; }
+.content-stat .cs-num { font-family: 'JetBrains Mono', monospace; font-size: 32px; font-weight: 600; color: var(--text-primary); line-height: 1; }
+.content-stat .cs-label { font-size: 12px; color: var(--text-muted); margin-top: 8px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* CTA */
+.cta-section { padding: 120px 0; text-align: center; position: relative; }
+.cta-section::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 800px; height: 800px; background: radial-gradient(circle, rgba(77,159,255,0.06) 0%, transparent 60%); pointer-events: none; }
+.cta-section .section-title { max-width: 700px; margin: 0 auto 24px; }
+.cta-section .section-desc { max-width: 560px; margin: 0 auto 48px; text-align: center; }
+.cta-btn { display: inline-flex; align-items: center; gap: 12px; padding: 18px 40px; background: var(--text-primary); color: var(--bg-primary); border: none; border-radius: 100px; font-size: 16px; font-weight: 600; cursor: pointer; text-decoration: none; transition: transform 0.3s ease, box-shadow 0.3s ease; font-family: 'DM Sans', sans-serif; }
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(232,232,240,0.15); }
+.cta-btn .arrow { transition: transform 0.3s ease; }
+.cta-btn:hover .arrow { transform: translateX(4px); }
+.cta-secondary { display: inline-block; margin-top: 20px; font-size: 14px; color: var(--text-muted); text-decoration: none; transition: color 0.3s ease; }
+.cta-secondary:hover { color: var(--text-secondary); }
+
+/* FOOTER */
+.footer { padding: 48px 0; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-text { font-size: 13px; color: var(--text-muted); }
+.footer-link { font-size: 13px; color: var(--text-secondary); text-decoration: none; transition: color 0.3s ease; }
+.footer-link:hover { color: var(--text-primary); }
+
+/* SCROLL ANIMATIONS */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .container { padding: 0 20px; }
+  .hero { padding: 120px 0 60px; }
+  .hero-meta { gap: 24px; }
+  .score-hero { gap: 32px; }
+  .findings-grid { grid-template-columns: 1fr; }
+  .projection-grid { grid-template-columns: 1fr; }
+  .content-stats { grid-template-columns: repeat(2, 1fr); }
+  .tracks-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .comparison-table { font-size: 12px; }
+  .comparison-table th, .comparison-table td { padding: 12px 16px; }
+  .gap-bar-label { width: 100px; font-size: 12px; }
+  .gap-bar-count { width: 120px; font-size: 11px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#" class="nav-brand">TheStacc <span>/ audit</span></a>
+  <ul class="nav-links">
+    <li><a href="#content-gap">Content Gap</a></li>
+    <li><a href="#scorecard">Scorecard</a></li>
+    <li><a href="#strengths">Strengths</a></li>
+    <li><a href="#opportunity">Opportunity</a></li>
+    <li><a href="#fixes">Quick Fixes</a></li>
+    <li><a href="#comparison">Comparison</a></li>
+    <li><a href="#proposal">Proposal</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      SEO Growth Audit
+    </div>
+    <h1>Volvo CE India is missing<br><em>thousands</em> of organic<br>visitors every month</h1>
+    <p class="hero-subtitle">
+      Volvo CE India has a well-structured product catalogue with 164 indexed pages and strong brand authority &mdash; but with zero blog content and a broken meta description template showing <code>{Market Location}</code> to search engines, the site is leaving massive organic traffic on the table. Three out of four competitors actively publish content. Volvo CE India publishes none.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="label">Prepared by</span>
+        <span class="value">TheStacc</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Date</span>
+        <span class="value">March 2026</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Pages Audited</span>
+        <span class="value">164 pages</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Overall Score</span>
+        <span class="value" style="color: var(--score-poor)">48 / 100</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTENT GAP -->
+<section class="section" id="content-gap">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">01 / The Content Landscape</div>
+      <h2 class="section-title">Volvo CE India has zero<br>content marketing presence</h2>
+      <p class="section-desc">
+        With 164 product and service pages but zero blog posts, Volvo CE India is the only major player in the Indian construction equipment market with no content marketing strategy. JCB India leads with 1,098 pages and 140+ articles. TATA Hitachi publishes blog posts, press releases, and a quarterly magazine. Even smaller Komatsu India has 48 blog posts. This is the single biggest lever for organic growth.
+      </p>
+    </div>
+
+    <div class="gap-bars reveal">
+      <div class="gap-bar-item">
+        <div class="gap-bar-label highlight">Volvo CE India</div>
+        <div class="gap-bar-track"><div class="gap-bar-fill orange" data-width="15" style="width: 0;">164</div></div>
+        <div class="gap-bar-count">164 pages / 0 blog posts</div>
+      </div>
+      <div class="gap-bar-item">
+        <div class="gap-bar-label">JCB India</div>
+        <div class="gap-bar-track"><div class="gap-bar-fill green" data-width="100" style="width: 0;">1,098</div></div>
+        <div class="gap-bar-count">1,098 pages / 140+ articles</div>
+      </div>
+      <div class="gap-bar-item">
+        <div class="gap-bar-label">TATA Hitachi</div>
+        <div class="gap-bar-track"><div class="gap-bar-fill blue" data-width="56" style="width: 0;">620</div></div>
+        <div class="gap-bar-count">620+ pages / 68 blog+press</div>
+      </div>
+      <div class="gap-bar-item">
+        <div class="gap-bar-label">Caterpillar India</div>
+        <div class="gap-bar-track"><div class="gap-bar-fill cyan" data-width="50" style="width: 0;">~550</div></div>
+        <div class="gap-bar-count">~500&ndash;1,000 pages / 0 India blog</div>
+      </div>
+      <div class="gap-bar-item">
+        <div class="gap-bar-label">Komatsu India</div>
+        <div class="gap-bar-track"><div class="gap-bar-fill purple" data-width="12" style="width: 0;">127</div></div>
+        <div class="gap-bar-count">127 pages / 48 blog posts</div>
+      </div>
+    </div>
+
+    <div class="content-stats reveal">
+      <div class="content-stat">
+        <div class="cs-num">164</div>
+        <div class="cs-label">Total Pages</div>
+      </div>
+      <div class="content-stat">
+        <div class="cs-num">0</div>
+        <div class="cs-label">Blog Posts</div>
+      </div>
+      <div class="content-stat">
+        <div class="cs-num">63</div>
+        <div class="cs-label">Product Pages</div>
+      </div>
+      <div class="content-stat">
+        <div class="cs-num">1</div>
+        <div class="cs-label">News Article</div>
+      </div>
+    </div>
+
+    <div class="stat-callout reveal" style="margin-top: 48px;">
+      <div class="stat-num">7x</div>
+      <div class="stat-text">
+        <strong>JCB India, the market leader, has 7 times more indexed pages than Volvo CE India.</strong> More critically, JCB, TATA Hitachi, and Komatsu all actively publish educational content &mdash; equipment guides, maintenance tips, industry insights. Volvo CE India has published exactly one news article. In a market projected to reach USD 12.76 billion by 2030, leaving organic search to competitors is leaving revenue on the table.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MASTER SCORECARD -->
+<section class="section" id="scorecard">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">02 / Scorecard Overview</div>
+      <h2 class="section-title">Current SEO health: 48 out of 100</h2>
+      <p class="section-desc">
+        We evaluated Volvo CE India across 14 SEO dimensions. The biggest drags are content depth (zero blog), broken meta descriptions (template variable not rendered), and limited schema markup. The strongest areas are internal linking, image optimization (AVIF/WebP), and brand authority via the Volvo corporate infrastructure.
+      </p>
+    </div>
+
+    <div class="score-hero reveal">
+      <div class="score-ring-wrapper">
+        <svg class="score-ring" viewBox="0 0 220 220">
+          <circle class="score-ring-bg" cx="110" cy="110" r="100"/>
+          <circle class="score-ring-fill" cx="110" cy="110" r="100"/>
+        </svg>
+        <div class="score-number">
+          <span class="num">48</span>
+          <span class="out-of">out of 100</span>
+        </div>
+      </div>
+      <div class="score-summary">
+        <h3>Strong Brand, Weak SEO Execution</h3>
+        <p>
+          Volvo CE India benefits from global infrastructure &mdash; CloudFront CDN, modern image formats, and the Volvo corporate design system. But the India site severely underinvests in content: zero blog posts, broken meta descriptions, and pages averaging under 800 words. The path to 75+ involves scaling content, fixing the meta description template bug, and enriching structured data. These are achievable wins within months.
+        </p>
+        <div class="verdict-pills">
+          <span class="verdict-pill good">CDN: CloudFront</span>
+          <span class="verdict-pill good">Images: AVIF/WebP</span>
+          <span class="verdict-pill critical">Blog: 0 Posts</span>
+          <span class="verdict-pill critical">Meta: Broken Template</span>
+          <span class="verdict-pill fair">TTFB: 625ms</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scorecard-grid reveal">
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Title Tags</span>
+          <span class="item-score poor">45</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill poor" data-width="45"></div></div>
+        <div class="item-detail">Most titles are keyword lists ("Services | Support | Finance | Insurance") rather than readable sentences. None mention "India." Homepage title is generic: "Superior quality products." Excavators page is keyword-stuffed at 73 chars.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Meta Descriptions</span>
+          <span class="item-score critical">20</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill critical" data-width="20"></div></div>
+        <div class="item-detail">Homepage meta shows broken template: "Official site of Volvo Construction Equipment {Market Location}." Products page is only 28 chars. Services page is 39 chars. Most are under 100 chars &mdash; wasting SERP real estate.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Schema Markup</span>
+          <span class="item-score critical">20</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill critical" data-width="20"></div></div>
+        <div class="item-detail">Homepage has LocalBusiness JSON-LD (address, phone). Inner pages only have BreadcrumbList. No Product, Service, Organization, FAQ, or Article schema. TATA Hitachi has Article + AggregateRating + WebSite schema.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Analytics Tracking</span>
+          <span class="item-score poor">35</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill poor" data-width="35"></div></div>
+        <div class="item-detail">Adobe Analytics via Adobe Launch tag manager only. No GA4, no Google Tag Manager, no Facebook Pixel, no LinkedIn Insight Tag, no heatmap tools. TATA Hitachi has GA4 + GTM + Facebook + LinkedIn + Clarity.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Image Alt Text</span>
+          <span class="item-score fair">72</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill fair" data-width="72"></div></div>
+        <div class="item-detail">Homepage: 65% coverage (15/23 images). Products: 79%. Excavators: 84%. Most missing alt tags are on lazy-loaded placeholder images. Real product images generally have descriptive alt text.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Heading Structure</span>
+          <span class="item-score fair">65</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill fair" data-width="65"></div></div>
+        <div class="item-detail">Most pages have a single H1 with proper H2 hierarchy. Critical issue: services page (/services/) is missing its H1 tag entirely. H1s are marketing copy ("Made for the wild, built to perform") rather than keyword-rich.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Mobile Performance</span>
+          <span class="item-score fair">58</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill fair" data-width="58"></div></div>
+        <div class="item-detail">TTFB of 625ms from CloudFront CDN in Bangalore. 116KB HTML payload. 22 lazy-loaded images. AVIF/WebP with fallback to JPG. Viewport meta tag present. No preload hints for above-the-fold resources.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Desktop Performance</span>
+          <span class="item-score fair">72</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill fair" data-width="72"></div></div>
+        <div class="item-detail">Full page load in 910ms. DNS resolves in 3ms. CloudFront CDN with Bangalore POP (BLR50-P2). nginx server with gzip compression. HTTP/2 enabled. Room to improve with preload and resource hints.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Content Depth</span>
+          <span class="item-score critical">28</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill critical" data-width="28"></div></div>
+        <div class="item-detail">164 pages but zero educational content. Product pages average 700&ndash;800 words. No blog, no guides, no case studies, no FAQs. Competitors have 48&ndash;462 content pieces. One news article published in 2026.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Internal Linking</span>
+          <span class="item-score good">82</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="82"></div></div>
+        <div class="item-detail">Homepage has 68 internal links with 41 unique paths. Product categories link to individual models. Navigation covers products, parts, services, attachments, and contact. No orphan pages detected in the sitemap.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">E-E-A-T / Social Proof</span>
+          <span class="item-score fair">60</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill fair" data-width="60"></div></div>
+        <div class="item-detail">Strong brand authority from Volvo Group. Physical address in Bangalore (Peenya Industrial Area). Toll-free number 1800 108 6586. "Change Starts Here" sustainability stories. Missing: customer testimonials, case studies, author bylines.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Core Web Vitals</span>
+          <span class="item-score fair">50</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill fair" data-width="50"></div></div>
+        <div class="item-detail">TTFB passes at 625ms (under 800ms threshold). Lazy loading and modern image formats help LCP. No CrUX field data available. Custom web components (VCDK) may impact INP. No preload hints may slow FCP.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Security &amp; Basics</span>
+          <span class="item-score good">82</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="82"></div></div>
+        <div class="item-detail">HTTPS valid. robots.txt allows all crawlers. Sitemap with 164 URLs. Self-referencing canonical. X-Frame-Options and X-XSS-Protection headers present. Missing: HSTS header. Hreflang in sitemap but not in page meta tags.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">AI / AEO Readiness</span>
+          <span class="item-score poor">35</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill poor" data-width="35"></div></div>
+        <div class="item-detail">AI crawlers are not blocked in robots.txt (good). But thin content, limited schema, and no FAQ or guide content means AI answer engines have little to cite. JCB has 52 FAQs. TATA Hitachi has 34 magazine issues. Volvo CE has none.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- STRENGTHS -->
+<section class="section" id="strengths">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">03 / Your Strengths</div>
+      <h2 class="section-title">Volvo CE India has a strong<br>technical foundation to build on</h2>
+      <p class="section-desc">
+        Before diving into opportunities, here is what the site does well. These are genuine advantages that most competitors in the Indian construction equipment market lack.
+      </p>
+    </div>
+
+    <div class="findings-grid reveal">
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>Modern Image Pipeline (AVIF/WebP)</h3>
+        <p>The site serves images in AVIF and WebP formats with JPG fallback via the <code>&lt;picture&gt;</code> element. This is best-in-class image optimization that most competitors (including JCB and Komatsu) do not implement. Combined with lazy loading on 22 images, this significantly reduces page weight on mobile.</p>
+      </div>
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>CloudFront CDN with Bangalore POP</h3>
+        <p>Content is served via AWS CloudFront with a Bangalore point of presence (BLR50-P2). This ensures Indian users get sub-second page loads. DNS resolves in 3ms and TTFB is 625ms &mdash; good for a content-heavy site with dynamic rendering. HTTP/2 and alt-svc h3 (HTTP/3) are enabled.</p>
+      </div>
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>Deep Product Catalogue (63 Pages)</h3>
+        <p>63 product pages covering excavators, wheel loaders, electric machines, articulated haulers, soil compactors, road machines, and more. Each product category has its own landing page with model-specific subpages. This is the deepest product content structure among Indian CE competitors.</p>
+      </div>
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>Excellent Internal Linking</h3>
+        <p>68 internal links from the homepage with 41 unique paths covering products, parts, services, attachments, careers, and contact. The navigation is structured by content type (products, services, parts, attachments) and well cross-linked. No orphan pages detected in the sitemap.</p>
+      </div>
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>AI Crawler Friendly</h3>
+        <p>The robots.txt is fully permissive: <code>User-agent: * / Allow: /</code>. No AI crawlers are blocked &mdash; GPTBot, ChatGPT-User, ClaudeBot, PerplexityBot, and Google-Extended can all access the site. With enriched content, Volvo CE India can become a cited source in AI construction equipment queries.</p>
+      </div>
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>LocalBusiness Schema on Homepage</h3>
+        <p>The homepage includes JSON-LD LocalBusiness markup with business name ("Volvo Construction Equipment India"), toll-free number (1800 108 6586), and physical address (Peenya Industrial Area, Bangalore). This is a foundation to build richer structured data across the site.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- THE CONTENT OPPORTUNITY -->
+<section class="section" id="opportunity">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">04 / The Content Opportunity</div>
+      <h2 class="section-title">Where to invest to capture<br>India's construction equipment searches</h2>
+      <p class="section-desc">
+        India's construction equipment market is projected to reach USD 12.76 billion by 2030. Buyers research online before contacting dealers. Volvo CE India has the product depth but zero content to capture those research queries. Building a content engine means capturing demand at every stage of the buyer journey.
+      </p>
+    </div>
+
+    <div class="opportunity-cards reveal">
+      <div class="opp-card">
+        <div class="opp-number">01</div>
+        <span class="opp-tag">Equipment Guides</span>
+        <h3>Own the "best excavator in India" conversation</h3>
+        <p>Create comprehensive buyer guides: "Best Excavators for Mining in India 2026", "Wheel Loader vs Backhoe Loader: Which is Right for Your Project", "Complete Guide to Electric Construction Equipment." TATA Hitachi and Komatsu already publish comparison content &mdash; Volvo CE should lead the conversation.</p>
+      </div>
+      <div class="opp-card">
+        <div class="opp-number">02</div>
+        <span class="opp-tag">Industry Content</span>
+        <h3>Target India's infrastructure boom</h3>
+        <p>India's National Infrastructure Pipeline is a USD 1.4 trillion program. Create content around it: "Equipment Needed for Highway Construction in India", "Mining Equipment Requirements Under CEV Stage V", "How Electric Machines Reduce Operating Costs." Link these to specific Volvo CE products and dealer contact pages.</p>
+      </div>
+      <div class="opp-card">
+        <div class="opp-number">03</div>
+        <span class="opp-tag">Maintenance &amp; Parts</span>
+        <h3>Capture the aftermarket search traffic</h3>
+        <p>23 parts pages exist but no educational content around maintenance. Topics: "Excavator Maintenance Schedule: Complete Checklist", "How to Extend Hydraulic Breaker Lifespan", "Genuine vs Aftermarket Parts for Volvo Excavators." This drives parts revenue and builds long-term customer relationships.</p>
+      </div>
+    </div>
+
+    <div class="stat-callout reveal" style="margin-top: 40px; border-left-color: var(--accent-cyan);">
+      <div class="stat-num" style="color: var(--accent-cyan);">100+</div>
+      <div class="stat-text">
+        <strong>Publishing 100+ targeted articles would transform Volvo CE India from a product catalogue into a content destination.</strong> Komatsu India has 48 blog posts with just 127 total pages. TATA Hitachi has 68 content pieces. By building content around equipment guides, India infrastructure projects, and maintenance &mdash; all linking back to product and dealer pages &mdash; Volvo CE captures traffic from buyers at every stage of their journey.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TECHNICAL QUICK FIXES -->
+<section class="section" id="fixes">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">05 / Technical Quick Fixes</div>
+      <h2 class="section-title">One-time fixes the dev<br>team handles in 1&ndash;2 weeks</h2>
+      <p class="section-desc">
+        These are targeted, high-impact items that will measurably improve organic performance. Most require no ongoing effort &mdash; fix once and move on. The CMS appears to be Sitecore-based with the Volvo Corporate Design Kit (VCDK web components).
+      </p>
+    </div>
+
+    <div class="checklist reveal">
+      <div class="checklist-item">
+        <div class="checklist-icon fail">!</div>
+        <div><strong>Fix broken meta description template on homepage</strong> &mdash; the meta description reads "Official site of Volvo Construction Equipment {Market Location}" with the <code>{Market Location}</code> variable not rendered. This broken template also appears in the og:description tag. This is how Google and social platforms see the site. Fix immediately.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon fail">!</div>
+        <div><strong>Add H1 tag to the services page (/services/)</strong> &mdash; this page has no H1 at all, which is a critical on-page SEO defect. The first heading is an H2 ("Volvo Services"). Add a keyword-rich H1 like "Volvo Construction Equipment Services in India."</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon fail">!</div>
+        <div><strong>Rewrite all meta descriptions to 140&ndash;155 chars</strong> &mdash; Products page: 28 chars. Services: 39 chars. About: 81 chars. Contact: 81 chars. Every meta description should describe the page content with a call-to-action. Include "India" and relevant product keywords.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon fail">!</div>
+        <div><strong>Add JSON-LD schema across all page types</strong> &mdash; add Organization schema on homepage (alongside existing LocalBusiness), Product schema on product pages, Service schema on service pages, BreadcrumbList sitewide (currently only on inner pages). TATA Hitachi has Article + AggregateRating + WebSite &mdash; match or exceed this.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon warn">!</div>
+        <div><strong>Rewrite title tags from keyword lists to readable titles</strong> &mdash; "Services | Support | Finance | Insurance" (40 chars) should be "Construction Equipment Services &amp; Support in India | Volvo CE." "Core Values | History | Career | Dealers | Volvo Group" should be "About Volvo Construction Equipment India." Include "India" in all titles.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon warn">!</div>
+        <div><strong>Add hreflang tags to page HTML (not just sitemap)</strong> &mdash; the sitemap includes hreflang data for 30+ international variants, but page HTML has no hreflang meta tags. Best practice is both locations. This helps Google serve the correct regional variant in search results.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon warn">!</div>
+        <div><strong>Fix image alt text on 35% of images</strong> &mdash; homepage has 8 images without alt text (35% of 23 images). Products, about, contact, and services pages each have 3&ndash;4 images missing alt. Most are lazy-load placeholders, but add descriptive alt attributes for accessibility and image search.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon warn">!</div>
+        <div><strong>Add HSTS security header</strong> &mdash; X-Frame-Options and X-XSS-Protection are present, but Strict-Transport-Security (HSTS) is missing. Add this nginx header to ensure all connections use HTTPS and prevent protocol downgrade attacks.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon warn">!</div>
+        <div><strong>Add preload hints for above-the-fold resources</strong> &mdash; 4 preconnect hints exist (Volvo Design CDN, Google Fonts) but zero preload hints. Add preload for hero images, critical CSS, and the VCDK design system to improve First Contentful Paint.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon pass">&#10003;</div>
+        <div><strong>HTTPS, robots.txt, sitemap, canonical, CDN, lazy loading, AVIF/WebP, HTTP/2</strong> &mdash; all correctly configured. CloudFront CDN with Bangalore POP. Self-referencing canonical on all checked pages. AI crawlers not blocked. No action needed on these fundamentals.</div>
+      </div>
+    </div>
+
+    <div class="stat-callout reveal" style="margin-top: 32px; border-left-color: var(--accent-yellow);">
+      <div class="stat-num" style="color: var(--accent-yellow);">1-2 wk</div>
+      <div class="stat-text">
+        <strong>Estimated effort for all technical fixes above.</strong> The broken meta description template is likely a single CMS config fix (highest priority). Schema markup can be templated across page types in Sitecore. Title/meta rewrites are content changes. HSTS and preload are server config updates. These run in parallel with content creation.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COMPETITIVE COMPARISON -->
+<section class="section" id="comparison">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">06 / Competitive Comparison</div>
+      <h2 class="section-title">How Volvo CE India compares<br>in India's construction equipment market</h2>
+      <p class="section-desc">
+        We crawled four major competitors in India's construction equipment market. JCB India dominates on content volume. TATA Hitachi has the strongest SEO foundation with the best schema and analytics stack. Even smaller Komatsu India outpaces Volvo CE on content marketing.
+      </p>
+    </div>
+
+    <div class="reveal" style="overflow-x: auto;">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>Volvo CE India</th>
+            <th>JCB India</th>
+            <th>TATA Hitachi</th>
+            <th>Komatsu India</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight-row">
+            <td>Total Pages</td>
+            <td><span class="status-icon yellow"></span>164</td>
+            <td><span class="status-icon green"></span>1,098</td>
+            <td><span class="status-icon green"></span>620+</td>
+            <td><span class="status-icon yellow"></span>127</td>
+          </tr>
+          <tr>
+            <td>Blog / Content</td>
+            <td><span class="status-icon red"></span>0 posts</td>
+            <td><span class="status-icon green"></span>140+ articles</td>
+            <td><span class="status-icon green"></span>28 blog + 40 press</td>
+            <td><span class="status-icon green"></span>48 blog posts</td>
+          </tr>
+          <tr>
+            <td>Schema Markup</td>
+            <td><span class="status-icon yellow"></span>LocalBusiness + Breadcrumb</td>
+            <td><span class="status-icon yellow"></span>Corporation</td>
+            <td><span class="status-icon green"></span>Article + Rating + WebSite</td>
+            <td><span class="status-icon yellow"></span>Organization + LocalBusiness</td>
+          </tr>
+          <tr class="highlight-row">
+            <td>Analytics Stack</td>
+            <td><span class="status-icon red"></span>Adobe only</td>
+            <td><span class="status-icon green"></span>GTM + GA + VWO</td>
+            <td><span class="status-icon green"></span>GTM + GA + FB + LinkedIn + Clarity</td>
+            <td><span class="status-icon yellow"></span>GTM (likely GA via GTM)</td>
+          </tr>
+          <tr>
+            <td>CMS Platform</td>
+            <td><span class="status-icon yellow"></span>Sitecore + VCDK</td>
+            <td><span class="status-icon green"></span>Episerver/Optimizely</td>
+            <td><span class="status-icon green"></span>WordPress</td>
+            <td><span class="status-icon yellow"></span>Joomla</td>
+          </tr>
+          <tr>
+            <td>Image Optimization</td>
+            <td><span class="status-icon green"></span>AVIF/WebP + lazy load</td>
+            <td><span class="status-icon yellow"></span>Standard</td>
+            <td><span class="status-icon yellow"></span>Standard</td>
+            <td><span class="status-icon yellow"></span>Standard</td>
+          </tr>
+          <tr class="highlight-row">
+            <td>Title Tag Quality</td>
+            <td><span class="status-icon yellow"></span>Keyword lists</td>
+            <td><span class="status-icon green"></span>Clear + concise</td>
+            <td><span class="status-icon green"></span>Keyword-rich</td>
+            <td><span class="status-icon red"></span>Keyword-stuffed</td>
+          </tr>
+          <tr>
+            <td>Meta Description</td>
+            <td><span class="status-icon red"></span>Broken template</td>
+            <td><span class="status-icon red"></span>Missing</td>
+            <td><span class="status-icon red"></span>Missing</td>
+            <td><span class="status-icon red"></span>Missing</td>
+          </tr>
+          <tr>
+            <td>Electric Machines</td>
+            <td><span class="status-icon green"></span>Dedicated section</td>
+            <td><span class="status-icon yellow"></span>Limited</td>
+            <td><span class="status-icon yellow"></span>Blog content</td>
+            <td><span class="status-icon red"></span>No</td>
+          </tr>
+          <tr class="highlight-row">
+            <td>Dealer Locator</td>
+            <td><span class="status-icon green"></span>22 dealers indexed</td>
+            <td><span class="status-icon green"></span>280+ dealer pages</td>
+            <td><span class="status-icon green"></span>Yes</td>
+            <td><span class="status-icon yellow"></span>Basic</td>
+          </tr>
+          <tr>
+            <td>HTTPS / Security</td>
+            <td><span class="status-icon green"></span>Valid + headers</td>
+            <td><span class="status-icon green"></span>Valid</td>
+            <td><span class="status-icon green"></span>Valid</td>
+            <td><span class="status-icon green"></span>Valid</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- THE PROPOSAL: TWO TRACKS -->
+<section class="section" id="proposal">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">07 / The Proposal</div>
+      <h2 class="section-title">Two parallel tracks to own<br>India's CE search landscape</h2>
+      <p class="section-desc">
+        Volvo CE India's technical infrastructure is solid. The next phase: build a content engine to match the product depth, while closing the technical gaps that hold back organic performance. These tracks run in parallel for maximum velocity.
+      </p>
+    </div>
+
+    <div class="tracks-grid reveal">
+      <div class="track-card track-content">
+        <span class="track-badge content">Track A &mdash; Start Now</span>
+        <h3>Content Production with TheStacc</h3>
+        <div class="track-subtitle">Begin immediately. First articles live in 1-2 weeks.</div>
+        <div class="track-timeline">
+          <div class="track-step">
+            <div class="step-week">Week 1-2</div>
+            <div class="step-desc">Keyword gap analysis targeting excavator comparisons, construction equipment guides, maintenance tips, and India infrastructure keywords. Map 200+ target keywords across content clusters tied to Volvo CE product lines.</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Week 3-4</div>
+            <div class="step-desc">First batch of 15-20 SEO-optimized articles: equipment guides ("Best Excavator for Mining in India"), buyer comparisons ("Wheel Loader vs Backhoe Loader"), and maintenance content ("Hydraulic Breaker Maintenance Checklist").</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Month 2-3</div>
+            <div class="step-desc">Scale to 50-60 new articles. Build infrastructure project guides, electric equipment content (competitive advantage over Komatsu), aftermarket parts guides, and India-specific case studies from 22 dealer locations.</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Ongoing</div>
+            <div class="step-desc">Monthly performance tracking. Optimize position 11-20 keywords. Refresh existing content. Target 150+ total articles by month 6. Build FAQ content for AI answer engine citations.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="track-card track-tech">
+        <span class="track-badge tech">Track B &mdash; One-Time</span>
+        <h3>Technical SEO Fixes</h3>
+        <div class="track-subtitle">1-2 weeks of development work. Done once.</div>
+        <div class="track-timeline">
+          <div class="track-step">
+            <div class="step-week">Day 1-2</div>
+            <div class="step-desc">Fix the broken {Market Location} meta description template in Sitecore. Rewrite all meta descriptions to 140-155 chars with India-specific keywords. Add H1 to /services/ page.</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Day 3-4</div>
+            <div class="step-desc">Implement JSON-LD schema templates: Organization on homepage, Product on product pages, Service on service pages, BreadcrumbList sitewide. Add hreflang meta tags to page HTML.</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Day 5-6</div>
+            <div class="step-desc">Rewrite title tags from keyword lists to readable titles with "India" keyword. Fix image alt text on 18 images across 5 key pages. Add preload hints for hero images and VCDK CSS.</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Day 7-10</div>
+            <div class="step-desc">Add HSTS security header. Verify Google Search Console property. Submit updated sitemap. Validate schema with Rich Results Test. Monitor crawl stats for errors.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTED IMPACT -->
+<section class="section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">08 / Projected Impact</div>
+      <h2 class="section-title">Where Volvo CE India lands<br>in 6 months</h2>
+      <p class="section-desc">
+        Projections based on India construction equipment search volumes, competitor benchmarks, and the compound effect of scaling content while fixing technical foundations. India's USD 8.55 billion CE market drives massive online search demand.
+      </p>
+    </div>
+
+    <div class="reveal">
+      <div class="projection-grid">
+        <div class="projection-card">
+          <div class="proj-label">Indexed Pages</div>
+          <div class="proj-current">164</div>
+          <div class="proj-target">350+</div>
+          <div class="proj-note">Blog posts, equipment guides, maintenance content, case studies</div>
+        </div>
+        <div class="projection-card">
+          <div class="proj-label">Monthly Organic Sessions</div>
+          <div class="proj-current">Baseline</div>
+          <div class="proj-target">15,000+</div>
+          <div class="proj-note">Based on India CE keyword volumes and content scaling</div>
+        </div>
+        <div class="projection-card">
+          <div class="proj-label">Keywords Ranking (Top 20)</div>
+          <div class="proj-current">Limited</div>
+          <div class="proj-target">1,000+</div>
+          <div class="proj-note">Excavator, wheel loader, mining equipment keyword clusters</div>
+        </div>
+        <div class="projection-card">
+          <div class="proj-label">SEO Audit Score</div>
+          <div class="proj-current">48</div>
+          <div class="proj-target">78+</div>
+          <div class="proj-note">After meta fixes, schema, content scaling, and analytics setup</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label" style="text-align: center;">Ready to own India's CE search landscape?</div>
+      <h2 class="section-title">Start publishing content<br>this week</h2>
+      <p class="section-desc">
+        TheStacc runs the entire content pipeline: keyword research, competitor gap analysis, article generation, and performance tracking. Your first batch of SEO-optimized construction equipment content can be live within 2 weeks.
+      </p>
+      <a href="https://www.thestacc.com" target="_blank" class="cta-btn">
+        Start Your Content Engine
+        <span class="arrow">&rarr;</span>
+      </a>
+      <br>
+      <a href="mailto:hello@thestacc.com" class="cta-secondary">Or email us at hello@thestacc.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="container">
+  <footer class="footer">
+    <span class="footer-text">Prepared by TheStacc / March 2026 / Confidential</span>
+    <a href="https://www.thestacc.com" class="footer-link" target="_blank">thestacc.com</a>
+  </footer>
+</div>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Animate score bars
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const bars = entry.target.querySelectorAll('.score-bar-fill');
+      bars.forEach(bar => {
+        const width = bar.getAttribute('data-width');
+        setTimeout(() => { bar.style.width = width + '%'; }, 300);
+      });
+      barObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('.scorecard-grid').forEach(el => barObserver.observe(el));
+
+// Animate gap bars
+const gapObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const bars = entry.target.querySelectorAll('.gap-bar-fill');
+      bars.forEach((bar, i) => {
+        const width = bar.getAttribute('data-width');
+        setTimeout(() => { bar.style.width = width + '%'; }, 200 + i * 150);
+      });
+      gapObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('.gap-bars').forEach(el => gapObserver.observe(el));
+
+// Animate score ring
+const ringObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const fill = entry.target.querySelector('.score-ring-fill');
+      if (fill) setTimeout(() => { fill.classList.add('animate'); }, 500);
+      ringObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.score-ring-wrapper').forEach(el => ringObserver.observe(el));
+
+// Nav scroll effect
+const nav = document.querySelector('.nav');
+window.addEventListener('scroll', () => {
+  nav.style.borderBottomColor = window.scrollY > 100 ? 'rgba(42,42,58,0.5)' : 'rgba(30,30,46,1)';
+}, { passive: true });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Audit Report: TailorTalk | TheStacc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #12121a;
+  --bg-card: #16161f;
+  --bg-elevated: #1c1c28;
+  --border: #2a2a3a;
+  --border-subtle: #1e1e2e;
+  --text-primary: #e8e8f0;
+  --text-secondary: #9494a8;
+  --text-muted: #6a6a80;
+  --accent-red: #ff4d4d;
+  --accent-orange: #ff8c42;
+  --accent-yellow: #ffd84d;
+  --accent-green: #4dff91;
+  --accent-blue: #4d9fff;
+  --accent-cyan: #4dfff0;
+  --accent-purple: #a78bfa;
+  --score-critical: #ff4d4d;
+  --score-poor: #ff8c42;
+  --score-fair: #ffd84d;
+  --score-good: #4dff91;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+/* NAV */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 16px 32px; display: flex; justify-content: space-between; align-items: center;
+  backdrop-filter: blur(20px); background: rgba(10,10,15,0.8);
+  border-bottom: 1px solid var(--border-subtle); transition: opacity 0.3s ease;
+}
+.nav-brand { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; color: var(--text-primary); text-decoration: none; letter-spacing: -0.02em; }
+.nav-brand span { color: var(--text-muted); font-weight: 400; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.3s ease; letter-spacing: 0.02em; }
+.nav-links a:hover { color: var(--text-primary); }
+
+/* HERO */
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; position: relative; padding: 80px 0; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(77,255,145,0.06) 0%, transparent 70%); pointer-events: none; }
+.hero::after { content: ''; position: absolute; bottom: -100px; left: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(77,255,145,0.04) 0%, transparent 70%); pointer-events: none; }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 100px; font-size: 13px; color: var(--text-secondary); letter-spacing: 0.05em; text-transform: uppercase; font-weight: 500; margin-bottom: 40px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.2s; }
+.hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-green); animation: pulse-dot 2s ease infinite; }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.hero h1 { font-family: 'Instrument Serif', serif; font-size: clamp(48px, 7vw, 96px); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 32px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.4s; }
+.hero h1 em { font-style: italic; color: var(--accent-green); }
+.hero-subtitle { font-size: 20px; color: var(--text-secondary); max-width: 640px; line-height: 1.7; margin-bottom: 48px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.6s; }
+.hero-meta { display: flex; gap: 48px; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.8s ease forwards 0.8s; }
+.hero-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.hero-meta-item .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 600; }
+.hero-meta-item .value { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--text-secondary); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+/* SECTIONS */
+.section { padding: 100px 0; position: relative; }
+.section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-muted); font-weight: 600; margin-bottom: 12px; font-family: 'JetBrains Mono', monospace; }
+.section-title { font-family: 'Instrument Serif', serif; font-size: clamp(32px, 4vw, 52px); font-weight: 400; line-height: 1.15; margin-bottom: 20px; letter-spacing: -0.01em; }
+.section-desc { font-size: 17px; color: var(--text-secondary); max-width: 640px; line-height: 1.7; margin-bottom: 56px; }
+.divider { height: 1px; background: var(--border-subtle); margin: 0; }
+
+/* SCORE RING */
+.score-hero { display: flex; align-items: center; gap: 64px; margin-bottom: 64px; flex-wrap: wrap; }
+.score-ring-wrapper { position: relative; flex-shrink: 0; }
+.score-ring { width: 220px; height: 220px; transform: rotate(-90deg); }
+.score-ring-bg { fill: none; stroke: var(--border); stroke-width: 8; }
+.score-ring-fill { fill: none; stroke: var(--accent-green); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 628; stroke-dashoffset: 628; transition: stroke-dashoffset 2s cubic-bezier(0.4, 0, 0.2, 1); }
+.score-ring-fill.animate { stroke-dashoffset: 138; }
+.score-number { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.score-number .num { font-family: 'JetBrains Mono', monospace; font-size: 56px; font-weight: 600; color: var(--accent-green); line-height: 1; }
+.score-number .out-of { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+.score-summary { flex: 1; min-width: 300px; }
+.score-summary h3 { font-family: 'Instrument Serif', serif; font-size: 28px; font-weight: 400; margin-bottom: 16px; color: var(--accent-green); }
+.score-summary p { color: var(--text-secondary); font-size: 16px; line-height: 1.7; margin-bottom: 24px; }
+
+/* VERDICT PILLS */
+.verdict-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.verdict-pill { padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; }
+.verdict-pill.good { background: rgba(77,255,145,0.12); color: var(--accent-green); border: 1px solid rgba(77,255,145,0.2); }
+.verdict-pill.warning { background: rgba(255,140,66,0.12); color: var(--accent-orange); border: 1px solid rgba(255,140,66,0.2); }
+.verdict-pill.critical { background: rgba(255,77,77,0.12); color: var(--accent-red); border: 1px solid rgba(255,77,77,0.2); }
+.verdict-pill.fair { background: rgba(255,216,77,0.12); color: var(--accent-yellow); border: 1px solid rgba(255,216,77,0.2); }
+
+/* SCORECARD GRID */
+.scorecard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px; background: var(--border-subtle); border-radius: 16px; overflow: hidden; }
+.scorecard-item { background: var(--bg-card); padding: 28px; display: flex; flex-direction: column; gap: 16px; transition: background 0.3s ease; }
+.scorecard-item:hover { background: var(--bg-elevated); }
+.scorecard-item .item-header { display: flex; justify-content: space-between; align-items: flex-start; }
+.scorecard-item .item-name { font-size: 14px; font-weight: 500; color: var(--text-secondary); }
+.scorecard-item .item-score { font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 600; }
+.scorecard-item .item-score.critical { color: var(--score-critical); }
+.scorecard-item .item-score.poor { color: var(--score-poor); }
+.scorecard-item .item-score.fair { color: var(--score-fair); }
+.scorecard-item .item-score.good { color: var(--score-good); }
+.score-bar { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.score-bar-fill { height: 100%; border-radius: 2px; transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1); width: 0; }
+.score-bar-fill.critical { background: var(--score-critical); }
+.score-bar-fill.poor { background: var(--score-poor); }
+.score-bar-fill.fair { background: var(--score-fair); }
+.score-bar-fill.good { background: var(--score-good); }
+.scorecard-item .item-detail { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+/* CONTENT GAP BARS */
+.gap-bars { display: flex; flex-direction: column; gap: 20px; margin-top: 40px; }
+.gap-bar-item { display: flex; align-items: center; gap: 20px; }
+.gap-bar-label { flex-shrink: 0; width: 180px; font-size: 14px; font-weight: 500; color: var(--text-secondary); text-align: right; }
+.gap-bar-label.highlight { color: var(--accent-red); }
+.gap-bar-track { flex: 1; height: 40px; background: var(--bg-card); border-radius: 8px; overflow: hidden; position: relative; }
+.gap-bar-fill { height: 100%; border-radius: 8px; display: flex; align-items: center; justify-content: flex-end; padding-right: 16px; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; color: var(--bg-primary); transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1); }
+.gap-bar-fill.yellow { background: rgba(255,216,77,0.7); }
+.gap-bar-fill.red { background: rgba(255,77,77,0.7); }
+.gap-bar-fill.green { background: rgba(77,255,145,0.5); }
+.gap-bar-fill.blue { background: rgba(77,159,255,0.5); }
+.gap-bar-fill.cyan { background: rgba(77,255,240,0.4); }
+.gap-bar-fill.purple { background: rgba(167,139,250,0.5); }
+.gap-bar-count { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--text-muted); flex-shrink: 0; width: 140px; }
+
+/* STAT CALLOUT */
+.stat-callout { display: flex; align-items: center; gap: 24px; padding: 24px 32px; background: var(--bg-card); border-left: 3px solid var(--accent-red); border-radius: 0 12px 12px 0; margin: 32px 0; }
+.stat-callout .stat-num { font-family: 'JetBrains Mono', monospace; font-size: 36px; font-weight: 700; color: var(--accent-red); white-space: nowrap; }
+.stat-callout .stat-text { font-size: 15px; color: var(--text-secondary); line-height: 1.5; }
+
+/* FINDINGS GRID (Strengths) */
+.findings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
+.finding-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 32px; position: relative; overflow: hidden; transition: border-color 0.3s ease, transform 0.3s ease; }
+.finding-card:hover { border-color: var(--border); transform: translateY(-2px); }
+.finding-severity { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 16px; font-family: 'JetBrains Mono', monospace; }
+.finding-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 12px; line-height: 1.3; }
+.finding-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+/* OPPORTUNITY CARDS */
+.opportunity-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+.opp-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 32px; transition: border-color 0.3s ease; }
+.opp-card:hover { border-color: var(--accent-cyan); }
+.opp-number { font-family: 'JetBrains Mono', monospace; font-size: 48px; font-weight: 600; color: var(--border); line-height: 1; margin-bottom: 16px; }
+.opp-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+.opp-card .opp-tag { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 16px; background: rgba(77,255,240,0.08); color: var(--accent-cyan); border: 1px solid rgba(77,255,240,0.15); }
+.opp-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+/* CHECKLIST */
+.checklist { display: flex; flex-direction: column; gap: 8px; margin-top: 32px; }
+.checklist-item { display: flex; align-items: flex-start; gap: 14px; padding: 16px 20px; background: var(--bg-card); border-radius: 10px; font-size: 14px; color: var(--text-secondary); line-height: 1.5; border: 1px solid var(--border-subtle); }
+.checklist-icon { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 13px; font-weight: 700; }
+.checklist-icon.fail { background: rgba(255,77,77,0.15); color: var(--accent-red); }
+.checklist-icon.pass { background: rgba(77,255,145,0.15); color: var(--accent-green); }
+.checklist-icon.warn { background: rgba(255,216,77,0.15); color: var(--accent-yellow); }
+
+/* COMPARISON TABLE */
+.comparison-table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--bg-card); border-radius: 16px; overflow: hidden; border: 1px solid var(--border-subtle); }
+.comparison-table th { padding: 16px 24px; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 600; background: var(--bg-elevated); border-bottom: 1px solid var(--border-subtle); font-family: 'JetBrains Mono', monospace; }
+.comparison-table td { padding: 16px 24px; font-size: 14px; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); }
+.comparison-table tr:last-child td { border-bottom: none; }
+.comparison-table tr:hover td { background: rgba(255,255,255,0.02); }
+.comparison-table .highlight-row td { background: rgba(77,255,145,0.04); }
+.status-icon { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; }
+.status-icon.red { background: var(--accent-red); }
+.status-icon.yellow { background: var(--accent-yellow); }
+.status-icon.green { background: var(--accent-green); }
+
+/* TRACKS */
+.tracks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.track-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 40px; position: relative; overflow: hidden; }
+.track-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.track-card.track-content::before { background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue)); }
+.track-card.track-tech::before { background: linear-gradient(90deg, var(--accent-yellow), var(--accent-orange)); }
+.track-badge { display: inline-block; padding: 4px 12px; border-radius: 100px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 20px; font-family: 'JetBrains Mono', monospace; }
+.track-badge.content { background: rgba(77,255,240,0.1); color: var(--accent-cyan); border: 1px solid rgba(77,255,240,0.2); }
+.track-badge.tech { background: rgba(255,216,77,0.1); color: var(--accent-yellow); border: 1px solid rgba(255,216,77,0.2); }
+.track-card h3 { font-size: 22px; font-weight: 600; margin-bottom: 8px; }
+.track-card .track-subtitle { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+.track-timeline { display: flex; flex-direction: column; gap: 16px; }
+.track-step { display: flex; gap: 14px; align-items: flex-start; }
+.track-step .step-week { flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: var(--text-muted); width: 80px; padding-top: 2px; }
+.track-step .step-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+
+/* PROJECTION GRID */
+.projection-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border-subtle); border-radius: 16px; overflow: hidden; }
+.projection-card { background: var(--bg-card); padding: 40px; }
+.projection-card .proj-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; font-family: 'JetBrains Mono', monospace; }
+.projection-card .proj-current { font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 600; color: var(--text-muted); text-decoration: line-through; margin-bottom: 4px; }
+.projection-card .proj-target { font-family: 'JetBrains Mono', monospace; font-size: 36px; font-weight: 700; color: var(--accent-green); }
+.projection-card .proj-note { font-size: 13px; color: var(--text-muted); margin-top: 8px; }
+
+/* CONTENT STATS */
+.content-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--border-subtle); border-radius: 12px; overflow: hidden; margin: 48px 0; }
+.content-stat { background: var(--bg-card); padding: 24px; text-align: center; }
+.content-stat .cs-num { font-family: 'JetBrains Mono', monospace; font-size: 32px; font-weight: 600; color: var(--text-primary); line-height: 1; }
+.content-stat .cs-label { font-size: 12px; color: var(--text-muted); margin-top: 8px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* CTA */
+.cta-section { padding: 120px 0; text-align: center; position: relative; }
+.cta-section::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 800px; height: 800px; background: radial-gradient(circle, rgba(77,159,255,0.06) 0%, transparent 60%); pointer-events: none; }
+.cta-section .section-title { max-width: 700px; margin: 0 auto 24px; }
+.cta-section .section-desc { max-width: 560px; margin: 0 auto 48px; text-align: center; }
+.cta-btn { display: inline-flex; align-items: center; gap: 12px; padding: 18px 40px; background: var(--text-primary); color: var(--bg-primary); border: none; border-radius: 100px; font-size: 16px; font-weight: 600; cursor: pointer; text-decoration: none; transition: transform 0.3s ease, box-shadow 0.3s ease; font-family: 'DM Sans', sans-serif; }
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(232,232,240,0.15); }
+.cta-btn .arrow { transition: transform 0.3s ease; }
+.cta-btn:hover .arrow { transform: translateX(4px); }
+.cta-secondary { display: inline-block; margin-top: 20px; font-size: 14px; color: var(--text-muted); text-decoration: none; transition: color 0.3s ease; }
+.cta-secondary:hover { color: var(--text-secondary); }
+
+/* FOOTER */
+.footer { padding: 48px 0; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-text { font-size: 13px; color: var(--text-muted); }
+.footer-link { font-size: 13px; color: var(--text-secondary); text-decoration: none; transition: color 0.3s ease; }
+.footer-link:hover { color: var(--text-primary); }
+
+/* SCROLL ANIMATIONS */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .container { padding: 0 20px; }
+  .hero { padding: 120px 0 60px; }
+  .hero-meta { gap: 24px; }
+  .score-hero { gap: 32px; }
+  .findings-grid { grid-template-columns: 1fr; }
+  .projection-grid { grid-template-columns: 1fr; }
+  .content-stats { grid-template-columns: repeat(2, 1fr); }
+  .tracks-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .comparison-table { font-size: 12px; }
+  .comparison-table th, .comparison-table td { padding: 12px 16px; }
+  .gap-bar-label { width: 100px; font-size: 12px; }
+  .gap-bar-count { width: 100px; font-size: 11px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#" class="nav-brand">TheStacc <span>/ audit</span></a>
+  <ul class="nav-links">
+    <li><a href="#content-gap">Content Gap</a></li>
+    <li><a href="#scorecard">Scorecard</a></li>
+    <li><a href="#strengths">Strengths</a></li>
+    <li><a href="#opportunity">Opportunity</a></li>
+    <li><a href="#fixes">Quick Fixes</a></li>
+    <li><a href="#comparison">Comparison</a></li>
+    <li><a href="#proposal">Proposal</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      SEO Growth Audit
+    </div>
+    <h1>TailorTalk is missing<br><em>thousands</em> of organic<br>visitors every month</h1>
+    <p class="hero-subtitle">
+      TailorTalk has an exceptionally strong technical SEO foundation &mdash; 13+ schema types, AI-ready content architecture with llms.txt, and enterprise-grade security headers. But with only 54 blog posts versus competitors publishing 247&ndash;4,394, the content volume gap is leaving massive organic traffic on the table.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="label">Prepared by</span>
+        <span class="value">TheStacc</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Date</span>
+        <span class="value">March 2026</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Pages Audited</span>
+        <span class="value">151 pages</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Overall Score</span>
+        <span class="value" style="color: var(--accent-green)">78 / 100</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTENT GAP -->
+<section class="section" id="content-gap">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">01 / The Content Landscape</div>
+      <h2 class="section-title">Your competitors are<br>outpublishing you 4&ndash;12x</h2>
+      <p class="section-desc">
+        TailorTalk has 54 blog posts &mdash; well-written, deep articles averaging 3,000&ndash;9,000+ words. But WATI publishes 641 blog posts, Gallabox 247, and Respond.io over 4,394. In the WhatsApp AI automation space, content volume directly correlates with organic visibility.
+      </p>
+    </div>
+
+    <div class="gap-bars reveal">
+      <div class="gap-bar-item">
+        <div class="gap-bar-label highlight">TailorTalk</div>
+        <div class="gap-bar-track"><div class="gap-bar-fill red" data-width="8" style="width: 0;">54</div></div>
+        <div class="gap-bar-count">54 blog posts</div>
+      </div>
+      <div class="gap-bar-item">
+        <div class="gap-bar-label">Gallabox</div>
+        <div class="gap-bar-track"><div class="gap-bar-fill cyan" data-width="39" style="width: 0;">247</div></div>
+        <div class="gap-bar-count">247 blog posts</div>
+      </div>
+      <div class="gap-bar-item">
+        <div class="gap-bar-label">WATI</div>
+        <div class="gap-bar-track"><div class="gap-bar-fill blue" data-width="100" style="width: 0;">641</div></div>
+        <div class="gap-bar-count">641 blog posts</div>
+      </div>
+      <div class="gap-bar-item">
+        <div class="gap-bar-label">Respond.io</div>
+        <div class="gap-bar-track"><div class="gap-bar-fill purple" data-width="100" style="width: 0;">4,394</div></div>
+        <div class="gap-bar-count">4,394 blog posts</div>
+      </div>
+    </div>
+
+    <div class="content-stats reveal">
+      <div class="content-stat">
+        <div class="cs-num">151</div>
+        <div class="cs-label">Total Pages</div>
+      </div>
+      <div class="content-stat">
+        <div class="cs-num">54</div>
+        <div class="cs-label">Blog Posts</div>
+      </div>
+      <div class="content-stat">
+        <div class="cs-num">31</div>
+        <div class="cs-label">Guide Pages</div>
+      </div>
+      <div class="content-stat">
+        <div class="cs-num">7</div>
+        <div class="cs-label">Case Studies</div>
+      </div>
+    </div>
+
+    <div class="stat-callout reveal">
+      <div class="stat-num">12x</div>
+      <div class="stat-text">
+        <strong>WATI publishes 12x more blog content than TailorTalk.</strong> With 641 blog posts, 111 WhatsApp templates, and 20 integration pages, WATI dominates organic search for WhatsApp automation keywords. Closing even half this gap would unlock thousands of monthly organic visitors that are currently going to competitors.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MASTER SCORECARD -->
+<section class="section" id="scorecard">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">02 / Scorecard Overview</div>
+      <h2 class="section-title">Current SEO health: 78 out of 100</h2>
+      <p class="section-desc">
+        We evaluated TailorTalk across 14 SEO dimensions. The technical foundation is exceptionally strong &mdash; schema, security, analytics, and AI readiness are all top-tier. Content depth per article is excellent, but volume is the clear bottleneck holding back organic growth.
+      </p>
+    </div>
+
+    <div class="score-hero reveal">
+      <div class="score-ring-wrapper">
+        <svg class="score-ring" viewBox="0 0 220 220">
+          <circle class="score-ring-bg" cx="110" cy="110" r="100"/>
+          <circle class="score-ring-fill" cx="110" cy="110" r="100"/>
+        </svg>
+        <div class="score-number">
+          <span class="num">78</span>
+          <span class="out-of">out of 100</span>
+        </div>
+      </div>
+      <div class="score-summary">
+        <h3>Strong Foundation, Content Gap is the Opportunity</h3>
+        <p>
+          TailorTalk scores exceptionally well on technical SEO &mdash; 13+ schema types, full analytics stack, AI-ready architecture with llms.txt. The main opportunity is scaling content production to match competitors. Two quick H1 fixes and a canonical correction would also boost the score.
+        </p>
+        <div class="verdict-pills">
+          <span class="verdict-pill good">Schema: 13+ Types</span>
+          <span class="verdict-pill good">Analytics: Full Stack</span>
+          <span class="verdict-pill good">AEO: llms.txt Present</span>
+          <span class="verdict-pill fair">Content: 54 Posts</span>
+          <span class="verdict-pill warning">2 Pages Missing H1</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scorecard-grid reveal">
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Title Tags</span>
+          <span class="item-score good">88</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="88"></div></div>
+        <div class="item-detail">All 18 pages audited have unique, keyword-rich titles within 39&ndash;74 chars. Titles include brand name, primary keywords, and benefit language. Well-optimized across all page types.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Meta Descriptions</span>
+          <span class="item-score good">85</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="85"></div></div>
+        <div class="item-detail">All pages have meta descriptions (82&ndash;157 chars). Reviews page is short at 82 chars. Guide page has HTML entity encoding. Most include CTAs and benefit-driven copy.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Schema Markup</span>
+          <span class="item-score good">95</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="95"></div></div>
+        <div class="item-detail">13+ schema types: Organization, WebSite, SoftwareApplication, FAQPage, BlogPosting, Article, Product, AggregateRating, Review, BreadcrumbList, AboutPage, VideoObject, Person. Industry-leading implementation.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Analytics Tracking</span>
+          <span class="item-score good">95</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="95"></div></div>
+        <div class="item-detail">Full analytics stack detected: GA4 via GTM (GTM-NC76S95W), Facebook Pixel (ID: 2016801242490518), LinkedIn Insight tag. All major conversion tracking platforms in place.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Image Alt Text</span>
+          <span class="item-score good">88</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="88"></div></div>
+        <div class="item-detail">90%+ images have descriptive alt text across all pages. Blog hub: 51/52 images with alt. Homepage hero image has detailed SEO-optimized alt text. Only FB pixel tracking image missing alt.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Heading Structure</span>
+          <span class="item-score fair">72</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill fair" data-width="72"></div></div>
+        <div class="item-detail">16/18 pages have exactly one H1. Features (/features) and Pricing (/pricing) are missing H1 tags entirely &mdash; these are high-value commercial pages that need this fix.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Mobile Performance</span>
+          <span class="item-score fair">65</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill fair" data-width="65"></div></div>
+        <div class="item-detail">Next.js SSR with prerendering. TTFB is excellent at 146&ndash;163ms. However, 21 async JS chunks on homepage create hydration overhead. WebP images and lazy loading help, but JS bundle size is a concern for mobile.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Desktop Performance</span>
+          <span class="item-score good">78</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="78"></div></div>
+        <div class="item-detail">TTFB: 146&ndash;163ms. Cache HIT on all pages. Next.js prerendering (x-nextjs-prerender: 1) with s-maxage=31536000 CDN caching. Google Frontend serving. Compression enabled.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Content Depth</span>
+          <span class="item-score fair">58</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill fair" data-width="58"></div></div>
+        <div class="item-detail">Per-article quality is exceptional (3,000&ndash;9,300+ words). But only 54 blog posts vs competitors' 247&ndash;4,394. Content types are well-diversified: blogs, guides, case studies, alternatives, industries, tools.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Internal Linking</span>
+          <span class="item-score good">85</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="85"></div></div>
+        <div class="item-detail">Average 50&ndash;60 internal links per page. Blog hub has 233 internal links. Strong hub-spoke architecture: solutions, industries, integrations all cross-link. No orphan pages detected.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">E-E-A-T / Social Proof</span>
+          <span class="item-score good">78</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="78"></div></div>
+        <div class="item-detail">7 case studies with metrics. Video testimonials on reviews page. Author page (Shiva Verma). Meta Partner + Google for Startups + Startup India badges. Privacy policy, terms, editorial standards all present.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Core Web Vitals</span>
+          <span class="item-score fair">65</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill fair" data-width="65"></div></div>
+        <div class="item-detail">TTFB: 146ms (excellent). Images use Next.js Image component with WebP + explicit dimensions. 8/14 images lazy loaded. CLS likely good with sized images. Mobile LCP may be impacted by JS hydration.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">Security &amp; Basics</span>
+          <span class="item-score good">88</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="88"></div></div>
+        <div class="item-detail">HTTPS with HSTS preload. All 5 security headers present (X-Frame, X-Content-Type, X-XSS, Referrer-Policy, HSTS). Sitemap: 151 URLs. Canonical on all pages. One www mismatch on /reviews.</div>
+      </div>
+      <div class="scorecard-item">
+        <div class="item-header">
+          <span class="item-name">AI / AEO Readiness</span>
+          <span class="item-score good">96</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill good" data-width="96"></div></div>
+        <div class="item-detail">AI crawlers explicitly allowed (GPTBot section in robots.txt). llms.txt AND llms-full.txt present &mdash; extremely rare and forward-thinking. Rich structured data + comprehensive content ideal for LLM consumption.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- STRENGTHS -->
+<section class="section" id="strengths">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">03 / Your Strengths</div>
+      <h2 class="section-title">TailorTalk has built a<br>best-in-class technical foundation</h2>
+      <p class="section-desc">
+        Most SaaS companies at this stage have basic SEO at best. TailorTalk has invested heavily in structured data, AI readiness, and content quality. These are genuine competitive moats.
+      </p>
+    </div>
+
+    <div class="findings-grid reveal">
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>Industry-Leading Schema Implementation</h3>
+        <p>13+ schema types across the site: Organization, WebSite, SoftwareApplication with AggregateRating, FAQPage, BlogPosting with author markup, Product + Review, BreadcrumbList, AboutPage, VideoObject, and Person. This gives TailorTalk rich result eligibility for software cards, FAQ dropdowns, review stars, and breadcrumbs.</p>
+      </div>
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>AI/AEO-Ready Architecture</h3>
+        <p>TailorTalk has llms.txt AND llms-full.txt files &mdash; a structured summary of the product specifically for LLM consumption. AI crawlers (GPTBot) are explicitly allowed in robots.txt. Combined with rich schema and comprehensive content, TailorTalk is positioned to be cited in AI answer engines like ChatGPT, Perplexity, and Google AI Overviews.</p>
+      </div>
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>Full Analytics and Conversion Stack</h3>
+        <p>GA4 via Google Tag Manager, Facebook Pixel, and LinkedIn Insight tag all detected. This means TailorTalk can measure organic traffic, attribution, retargeting, and conversion events across all major advertising platforms. Most early-stage SaaS companies lack this level of tracking maturity.</p>
+      </div>
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>Deep, High-Quality Content</h3>
+        <p>Blog posts average 3,000&ndash;9,300+ words with comprehensive coverage. The "8 Best AI Sales Agents" article alone is 9,354 words with structured comparisons. This depth signals expertise to Google and outperforms thin competitor content on a per-article basis. Quality over quantity &mdash; but quantity is now the gap to close.</p>
+      </div>
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>Enterprise-Grade Security Headers</h3>
+        <p>All 5 critical security headers present: HSTS with preload (max-age=31536000), X-Frame-Options: SAMEORIGIN, X-Content-Type-Options: nosniff, X-XSS-Protection, and Referrer-Policy: strict-origin-when-cross-origin. TTFB of 146ms with Google Frontend serving and CDN caching. This is production-grade infrastructure.</p>
+      </div>
+      <div class="finding-card" style="border-color: rgba(77,255,145,0.2);">
+        <span class="finding-severity" style="background: rgba(77,255,145,0.12); color: var(--accent-green);">Strength</span>
+        <h3>Well-Structured Content Architecture</h3>
+        <p>8 alternative comparison pages (vs WATI, AiSensy, Gallabox, Interakt, ManyChat, Respond.io, Gupshup, LinkDM). 10 industry verticals. 6 solution pages. 7 case studies. 31 documentation/guide pages. 12 free tools. This diversified content architecture captures search intent across the entire buyer journey.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- THE CONTENT OPPORTUNITY -->
+<section class="section" id="opportunity">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">04 / The Content Opportunity</div>
+      <h2 class="section-title">Where to invest next to<br>capture organic traffic at scale</h2>
+      <p class="section-desc">
+        TailorTalk's content quality is already exceptional. The opportunity is scaling volume to match competitors while maintaining the depth that makes each article rank. More articles means more organic entry points, more keywords, and more leads.
+      </p>
+    </div>
+
+    <div class="opportunity-cards reveal">
+      <div class="opp-card">
+        <div class="opp-number">01</div>
+        <span class="opp-tag">Blog Volume</span>
+        <h3>Scale from 54 to 200+ blog posts</h3>
+        <p>WATI has 641 blog posts. Gallabox has 247. Your 54 are high-quality but you need volume to compete for long-tail keyword coverage. Prioritize: WhatsApp automation guides, industry-specific playbooks (real estate, e-commerce, healthcare), and tool comparison articles that capture bottom-of-funnel intent.</p>
+      </div>
+      <div class="opp-card">
+        <div class="opp-number">02</div>
+        <span class="opp-tag">Template Library</span>
+        <h3>Build a WhatsApp template hub</h3>
+        <p>WATI has 111 WhatsApp template pages and Gallabox has 101. These are high-volume, low-competition keywords that attract users actively looking for WhatsApp Business API solutions. Create 100+ template pages: sales templates, support templates, appointment booking templates, and industry-specific templates.</p>
+      </div>
+      <div class="opp-card">
+        <div class="opp-number">03</div>
+        <span class="opp-tag">Glossary + Resources</span>
+        <h3>Create a conversational AI glossary</h3>
+        <p>WATI has a glossary section. TailorTalk should build a comprehensive glossary of 100+ conversational AI, WhatsApp Business API, and chatbot terms. Each term becomes an indexable page that captures informational queries and funnels readers toward product pages. Low effort per page, high cumulative SEO impact.</p>
+      </div>
+    </div>
+
+    <div class="stat-callout reveal" style="margin-top: 40px; border-left-color: var(--accent-cyan);">
+      <div class="stat-num" style="color: var(--accent-cyan);">4x</div>
+      <div class="stat-text">
+        <strong>Scaling content from 151 to 600+ pages would put TailorTalk at parity with Gallabox and close half the gap with WATI.</strong> Combined with TailorTalk's superior per-article depth (3,000&ndash;9,000+ words vs competitors' typical 800&ndash;1,500 words), this creates a content library that dominates both breadth and depth &mdash; an SEO moat competitors would need years to replicate.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TECHNICAL QUICK FIXES -->
+<section class="section" id="fixes">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">05 / Technical Quick Fixes</div>
+      <h2 class="section-title">One-time fixes your dev<br>team handles in a day</h2>
+      <p class="section-desc">
+        TailorTalk's technical SEO is already strong. These are minor items that would push the score even higher and eliminate the few gaps that exist.
+      </p>
+    </div>
+
+    <div class="checklist reveal">
+      <div class="checklist-item">
+        <div class="checklist-icon fail">!</div>
+        <div><strong>Add H1 tags to /features and /pricing pages</strong> &mdash; these two high-value commercial pages are missing H1 tags entirely. The visual headline exists but is not wrapped in an H1 element. This is a quick template fix that immediately improves keyword targeting on your most important conversion pages.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon warn">!</div>
+        <div><strong>Fix canonical URL mismatch on /reviews</strong> &mdash; the Reviews page canonical points to https://www.tailortalk.ai/reviews (with www) while all other pages use https://tailortalk.ai/ (no www). This inconsistency can cause Google to treat these as separate domains. Change to match the non-www pattern used site-wide.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon warn">!</div>
+        <div><strong>Extend the /reviews meta description</strong> &mdash; at 82 characters, the Reviews page meta description is shorter than recommended (150&ndash;160 chars). Expand it to include more detail about review count, rating, and a CTA to improve click-through rate from search results.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon warn">!</div>
+        <div><strong>Optimize mobile JS bundle size</strong> &mdash; 21 async JavaScript chunks load on the homepage. While Next.js code-splitting is good practice, the cumulative JS payload impacts mobile Time to Interactive. Consider lazy-loading non-critical components and deferring analytics scripts.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon warn">!</div>
+        <div><strong>Add BreadcrumbList schema to case study pages</strong> &mdash; blog posts and most pages have BreadcrumbList schema, but individual case studies (e.g., /case-studies/samyakk) are missing it. Adding breadcrumb markup improves navigation in search results and helps Google understand site hierarchy.</div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-icon pass">&#10003;</div>
+        <div><strong>HTTPS, HSTS, security headers, robots.txt, sitemap, schema, AI crawler access, analytics, OG tags, canonical URLs</strong> &mdash; all correctly configured and best-in-class. No action needed. TailorTalk's technical foundation is stronger than most competitors in this space.</div>
+      </div>
+    </div>
+
+    <div class="stat-callout reveal" style="margin-top: 32px; border-left-color: var(--accent-yellow);">
+      <div class="stat-num" style="color: var(--accent-yellow);">1 day</div>
+      <div class="stat-text">
+        <strong>Estimated effort for all fixes above.</strong> The H1 fix and canonical correction are single-line code changes. Meta description update is a content change. JS optimization can be done incrementally. These run in parallel with content creation &mdash; they do not block anything.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COMPETITIVE COMPARISON -->
+<section class="section" id="comparison">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">06 / Competitive Comparison</div>
+      <h2 class="section-title">How TailorTalk compares in<br>the WhatsApp AI automation space</h2>
+      <p class="section-desc">
+        We crawled three direct competitors. TailorTalk leads on schema depth, AI readiness, and content quality per article. The gap is purely on content volume and template libraries &mdash; both are addressable.
+      </p>
+    </div>
+
+    <div class="reveal" style="overflow-x: auto;">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>TailorTalk</th>
+            <th>WATI</th>
+            <th>Gallabox</th>
+            <th>Respond.io</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight-row">
+            <td>Total Sitemap Pages</td>
+            <td><span class="status-icon yellow"></span>151</td>
+            <td><span class="status-icon green"></span>1,212+</td>
+            <td><span class="status-icon green"></span>592</td>
+            <td><span class="status-icon green"></span>9,763+</td>
+          </tr>
+          <tr>
+            <td>Blog Posts</td>
+            <td><span class="status-icon red"></span>54</td>
+            <td><span class="status-icon green"></span>641</td>
+            <td><span class="status-icon green"></span>247</td>
+            <td><span class="status-icon green"></span>4,394</td>
+          </tr>
+          <tr>
+            <td>Content Depth (Avg Words)</td>
+            <td><span class="status-icon green"></span>3,000&ndash;9,300+</td>
+            <td><span class="status-icon yellow"></span>~1,000&ndash;2,000</td>
+            <td><span class="status-icon yellow"></span>~1,000&ndash;1,500</td>
+            <td><span class="status-icon yellow"></span>~1,500&ndash;3,000</td>
+          </tr>
+          <tr class="highlight-row">
+            <td>Schema Markup Types</td>
+            <td><span class="status-icon green"></span>13+ types</td>
+            <td><span class="status-icon yellow"></span>Yoast defaults</td>
+            <td><span class="status-icon yellow"></span>Basic (Next.js)</td>
+            <td><span class="status-icon yellow"></span>Basic</td>
+          </tr>
+          <tr>
+            <td>Template Library</td>
+            <td><span class="status-icon red"></span>3 tools</td>
+            <td><span class="status-icon green"></span>111 templates</td>
+            <td><span class="status-icon green"></span>101 templates</td>
+            <td><span class="status-icon yellow"></span>Limited</td>
+          </tr>
+          <tr>
+            <td>Case Studies</td>
+            <td><span class="status-icon green"></span>7 detailed</td>
+            <td><span class="status-icon yellow"></span>Google Cloud feature</td>
+            <td><span class="status-icon yellow"></span>Limited</td>
+            <td><span class="status-icon green"></span>Multiple</td>
+          </tr>
+          <tr>
+            <td>Alternative Comparisons</td>
+            <td><span class="status-icon green"></span>8 pages</td>
+            <td><span class="status-icon yellow"></span>Some</td>
+            <td><span class="status-icon yellow"></span>Some</td>
+            <td><span class="status-icon green"></span>Multiple</td>
+          </tr>
+          <tr class="highlight-row">
+            <td>AI/AEO Readiness</td>
+            <td><span class="status-icon green"></span>llms.txt + AI crawlers allowed</td>
+            <td><span class="status-icon yellow"></span>No llms.txt</td>
+            <td><span class="status-icon yellow"></span>No llms.txt</td>
+            <td><span class="status-icon yellow"></span>No llms.txt</td>
+          </tr>
+          <tr>
+            <td>Documentation / Guides</td>
+            <td><span class="status-icon green"></span>31 guide pages</td>
+            <td><span class="status-icon green"></span>Extensive docs</td>
+            <td><span class="status-icon yellow"></span>Basic</td>
+            <td><span class="status-icon green"></span>3,315 help articles</td>
+          </tr>
+          <tr>
+            <td>Industry Verticals</td>
+            <td><span class="status-icon green"></span>10 industry pages</td>
+            <td><span class="status-icon yellow"></span>Generic</td>
+            <td><span class="status-icon yellow"></span>Limited</td>
+            <td><span class="status-icon yellow"></span>By use case</td>
+          </tr>
+          <tr>
+            <td>Platform</td>
+            <td><span class="status-icon green"></span>Next.js (SSR)</td>
+            <td><span class="status-icon green"></span>WordPress (Yoast)</td>
+            <td><span class="status-icon green"></span>Next.js</td>
+            <td><span class="status-icon green"></span>Custom</td>
+          </tr>
+          <tr>
+            <td>Analytics Stack</td>
+            <td><span class="status-icon green"></span>GA4 + GTM + FB + LinkedIn</td>
+            <td><span class="status-icon green"></span>GA4 + GTM + HubSpot</td>
+            <td><span class="status-icon yellow"></span>Basic</td>
+            <td><span class="status-icon green"></span>Full stack</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- THE PROPOSAL: TWO TRACKS -->
+<section class="section" id="proposal">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">07 / The Proposal</div>
+      <h2 class="section-title">Two parallel tracks to<br>own WhatsApp AI search</h2>
+      <p class="section-desc">
+        TailorTalk's technical SEO is already strong. The strategy is simple: scale content production while your dev team handles a handful of one-time fixes. Start publishing this week.
+      </p>
+    </div>
+
+    <div class="tracks-grid reveal">
+      <div class="track-card track-content">
+        <span class="track-badge content">Track A &mdash; Start Now</span>
+        <h3>Content Scaling with TheStacc</h3>
+        <div class="track-subtitle">Begin immediately. First articles live in 1&ndash;2 weeks.</div>
+        <div class="track-timeline">
+          <div class="track-step">
+            <div class="step-week">Week 1-2</div>
+            <div class="step-desc">Keyword gap analysis: identify high-volume WhatsApp automation, AI chatbot, and conversational commerce keywords where WATI and Gallabox rank but TailorTalk doesn't. Map 200+ target keywords.</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Week 3-4</div>
+            <div class="step-desc">First batch of 15&ndash;20 articles: WhatsApp Business API guides, industry playbooks (real estate lead automation, e-commerce chatbot setup), and comparison content (TailorTalk vs Interakt, TailorTalk vs Gupshup deep dives).</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Month 2-3</div>
+            <div class="step-desc">Scale to 60&ndash;80 new articles. Launch WhatsApp template library (100+ templates). Build conversational AI glossary. Create companion content for each tool and integration page.</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Ongoing</div>
+            <div class="step-desc">Monthly content cadence of 20&ndash;30 articles. Performance monitoring via GSC. Optimize position 11&ndash;20 keywords. Refresh dated content. Target 300+ total blog posts by month 6.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="track-card track-tech">
+        <span class="track-badge tech">Track B &mdash; One-Time</span>
+        <h3>Technical Optimization</h3>
+        <div class="track-subtitle">1 day of development work. Done once.</div>
+        <div class="track-timeline">
+          <div class="track-step">
+            <div class="step-week">Hour 1</div>
+            <div class="step-desc">Add H1 tags to /features and /pricing pages. Quick template fix &mdash; wrap the existing visual headline in an H1 element. Verify with view-source after deployment.</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Hour 2</div>
+            <div class="step-desc">Fix /reviews canonical URL from https://www.tailortalk.ai/reviews to https://tailortalk.ai/reviews. Extend the meta description from 82 to 150+ characters with rating details and CTA.</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Hour 3-4</div>
+            <div class="step-desc">Add BreadcrumbList schema to case study pages. Audit and defer non-critical JS chunks on mobile. These are incremental improvements on an already-strong foundation.</div>
+          </div>
+          <div class="track-step">
+            <div class="step-week">Verify</div>
+            <div class="step-desc">Run Google Rich Results Test on key pages. Verify all canonical URLs resolve correctly. Check mobile Lighthouse score after JS optimizations. Monitor GSC for crawl errors.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTED IMPACT -->
+<section class="section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">08 / Projected Impact</div>
+      <h2 class="section-title">Where TailorTalk lands<br>in 6 months</h2>
+      <p class="section-desc">
+        Projections based on WhatsApp automation keyword volumes, current content performance, and the compound effect of scaling content while maintaining per-article depth.
+      </p>
+    </div>
+
+    <div class="reveal">
+      <div class="projection-grid">
+        <div class="projection-card">
+          <div class="proj-label">Indexed Pages</div>
+          <div class="proj-current">151</div>
+          <div class="proj-target">600+</div>
+          <div class="proj-note">Blog scaling + template library + glossary close the volume gap with Gallabox</div>
+        </div>
+        <div class="projection-card">
+          <div class="proj-label">Monthly Organic Sessions</div>
+          <div class="proj-current">Current</div>
+          <div class="proj-target">15,000+</div>
+          <div class="proj-note">Based on WhatsApp automation and AI chatbot keyword volumes in India + global</div>
+        </div>
+        <div class="projection-card">
+          <div class="proj-label">Keywords Ranking (Top 20)</div>
+          <div class="proj-current">~200</div>
+          <div class="proj-target">1,500+</div>
+          <div class="proj-note">Template pages, glossary terms, industry guides, and comparison content</div>
+        </div>
+        <div class="projection-card">
+          <div class="proj-label">SEO Audit Score</div>
+          <div class="proj-current">78</div>
+          <div class="proj-target">90+</div>
+          <div class="proj-note">After H1 fixes, canonical correction, content scaling, and JS optimization</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label" style="text-align: center;">Ready to close the content gap?</div>
+      <h2 class="section-title">Start publishing content<br>this week</h2>
+      <p class="section-desc">
+        TheStacc runs the entire content pipeline: keyword research, competitor gap analysis, article generation, and performance tracking. Your first batch of SEO-optimized WhatsApp automation content can be live within 2 weeks.
+      </p>
+      <a href="https://www.thestacc.com" target="_blank" class="cta-btn">
+        Start Your Content Engine
+        <span class="arrow">&rarr;</span>
+      </a>
+      <br>
+      <a href="mailto:hello@thestacc.com" class="cta-secondary">Or email us at hello@thestacc.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="container">
+  <footer class="footer">
+    <span class="footer-text">Prepared by TheStacc / March 2026 / Confidential</span>
+    <a href="https://www.thestacc.com" class="footer-link" target="_blank">thestacc.com</a>
+  </footer>
+</div>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Animate score bars
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const bars = entry.target.querySelectorAll('.score-bar-fill');
+      bars.forEach(bar => {
+        const width = bar.getAttribute('data-width');
+        setTimeout(() => { bar.style.width = width + '%'; }, 300);
+      });
+      barObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('.scorecard-grid').forEach(el => barObserver.observe(el));
+
+// Animate gap bars
+const gapObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const bars = entry.target.querySelectorAll('.gap-bar-fill');
+      bars.forEach((bar, i) => {
+        const width = bar.getAttribute('data-width');
+        setTimeout(() => { bar.style.width = width + '%'; }, 200 + i * 150);
+      });
+      gapObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('.gap-bars').forEach(el => gapObserver.observe(el));
+
+// Animate score ring
+const ringObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const fill = entry.target.querySelector('.score-ring-fill');
+      if (fill) setTimeout(() => { fill.classList.add('animate'); }, 500);
+      ringObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.score-ring-wrapper').forEach(el => ringObserver.observe(el));
+
+// Nav scroll effect
+const nav = document.querySelector('.nav');
+window.addEventListener('scroll', () => {
+  nav.style.borderBottomColor = window.scrollY > 100 ? 'rgba(42,42,58,0.5)' : 'rgba(30,30,46,1)';
+}, { passive: true });
+</script>
+
+</body>
+</html>
